@@ -27,6 +27,11 @@ class Settings:
     # Claude
     anthropic_api_key: str = ""
     model: str = "claude-sonnet-5-5"
+    # Gemini (optional alternative to Claude)
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.8-flash"
+    # 'auto' (Claude if its key is set, else Gemini), 'anthropic' or 'gemini'
+    llm_provider: str = "auto"
     # Replay recorded model turns instead of calling Claude (tests and the demo video)
     script_file: str = ""
 
@@ -55,6 +60,26 @@ class Settings:
 
     extra: dict = field(default_factory=dict)
 
+    def resolved_provider(self) -> str | None:
+        p = (self.llm_provider or "auto").lower()
+        if p == "gemini" and self.gemini_api_key:
+            return "gemini"
+        if p == "anthropic" and self.anthropic_api_key:
+            return "anthropic"
+        if p == "auto":
+            if self.anthropic_api_key:
+                return "anthropic"
+            if self.gemini_api_key:
+                return "gemini"
+        return None
+
+    @property
+    def model_label(self) -> str:
+        if self.script_file:
+            return "demo script (no API key)"
+        p = self.resolved_provider()
+        return {"anthropic": self.model, "gemini": self.gemini_model}.get(p, "not configured")
+
     @property
     def whatsapp_live(self) -> bool:
         return bool(self.whatsapp_token and self.whatsapp_phone_number_id)
@@ -73,6 +98,9 @@ def load_settings(env_file: Path | None = None) -> Settings:
         anthropic_api_key=e("ANTHROPIC_API_KEY", ""),
         model=e("CLAUDE_MODEL", "claude-sonnet-5-5"),
         script_file=e("SCRIPT_FILE", ""),
+        gemini_api_key=e("GEMINI_API_KEY", ""),
+        gemini_model=e("GEMINI_MODEL", "gemini-3.8-flash"),
+        llm_provider=e("LLM_PROVIDER", "auto"),
         whatsapp_token=e("WHATSAPP_TOKEN", ""),
         whatsapp_phone_number_id=e("WHATSAPP_PHONE_NUMBER_ID", ""),
         whatsapp_verify_token=e("WHATSAPP_VERIFY_TOKEN", "change-me"),

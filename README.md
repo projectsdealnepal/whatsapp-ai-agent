@@ -36,7 +36,7 @@ WhatsApp ──► Meta Cloud API ──► POST /webhook  (signature checked, d
                  reply sent on WhatsApp · SQLite (chats, leads, bookings, audit log) · HubSpot
 ```
 
-- `wa_agent/agent.py`: the prompt and Claude's tool loop. The AI only states facts that come back from a tool.
+- `wa_agent/agent.py`: the prompt and the model's tool loop (Claude or Gemini; `wa_agent/llm.py` adapts Gemini to the same interface). The AI only states facts that come back from a tool.
 - `wa_agent/tools.py`: the six tools and the rules behind them. A booking needs the customer's name and a free slot, and a CRM outage never breaks the chat.
 - `wa_agent/whatsapp.py`: webhook parsing (text, buttons, photos, voice notes), Meta signature check, and sending.
 - `wa_agent/crm.py`: HubSpot contact upsert (matched by phone), lead status, and notes.
@@ -59,12 +59,15 @@ Open <http://localhost:8000/simulator> (the customer's phone) and <http://localh
 3. `Yes please! Is Tuesday possible?`
 4. `2pm is perfect. Priya Shah`
 
-> **About demo mode:** with `SCRIPT_FILE`, Claude's replies are read from `data/demo_script.json`. Those replies were written by hand to show the flow without an API key. Everything else runs for real: the listing search, lead saving, slot checks, booking, CRM sync, handoff and dashboard. To talk to the real model, set `ANTHROPIC_API_KEY` and leave `SCRIPT_FILE` empty.
+> **About demo mode:** with `SCRIPT_FILE`, Claude's replies are read from `data/demo_script.json`. Those replies were written by hand to show the flow without an API key. Everything else runs for real: the listing search, lead saving, slot checks, booking, CRM sync, handoff and dashboard. To talk to a real model, set `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` and leave `SCRIPT_FILE` empty.
 
-## Run it with Claude
+## Run it with Gemini or Claude
+
+The agent works with either model. Put `GEMINI_API_KEY` (free tier available at [Google AI Studio](https://aistudio.google.com/apikey)) or `ANTHROPIC_API_KEY` in `.env`. With both set, `LLM_PROVIDER` chooses (`auto` prefers Claude).
 
 ```bash
-cp .env.example .env               # add ANTHROPIC_API_KEY
+cp .env.example .env               # add GEMINI_API_KEY and/or ANTHROPIC_API_KEY
+python scripts/scenarios.py        # 12 test conversations → runs/scenario-report.md
 python scripts/chat.py             # chat with the agent in your terminal
 python scripts/chat.py --record runs/my_test.json   # also save Claude's turns, to replay later
 ENABLE_SIMULATOR=1 python -m wa_agent               # or use the phone simulator + dashboard
@@ -88,7 +91,7 @@ docker build -t wa-agent . && docker run -p 8000:8000 --env-file .env -v wa_data
 ## Tests
 
 ```bash
-pytest -q     # 21 tests
+pytest -q     # 24 tests
 ```
 
 The tests cover:

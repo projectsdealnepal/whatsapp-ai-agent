@@ -78,7 +78,7 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
     def status(_=Depends(staff)):
         return {
             "business": svc.business.name,
-            "model": settings.model if not settings.script_file else "demo script (no API key)",
+            "model": settings.model_label,
             "whatsapp": "live" if settings.whatsapp_live else "local (messages not sent)",
             "crm": svc.crm.name,
             "simulator": settings.enable_simulator,

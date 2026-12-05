@@ -1,6 +1,8 @@
-"""Model clients.
+"""Model clients. The agent talks to every model through one interface (Anthropic's
+`messages.create`), so swapping providers changes nothing else.
 
-- `anthropic.Anthropic`: the real thing.
+- `anthropic.Anthropic`: Claude.
+- `GeminiClient`: Google Gemini, translated to and from that interface.
 - `RecordingClient`: wraps the real client and saves each model turn to a JSON script.
 - `ScriptedClient`: replays a saved script, so tests and demos run with no API key.
   Tools, booking, CRM and the database all still run for real; only Claude's words are replayed.
@@ -13,15 +15,22 @@ import threading
 from pathlib import Path
 from types import SimpleNamespace
 
+import httpx
+
 
 def block_to_dict(block) -> dict:
     if isinstance(block, dict):
         return block
+    raw = getattr(block, "raw", None)  # Gemini's original part (keeps its thought signature)
     if block.type == "text":
-        return {"type": "text", "text": block.text}
-    if block.type == "tool_use":
-        return {"type": "tool_use", "id": block.id, "name": block.name, "input": block.input}
-    return {"type": block.type}
+        out = {"type": "text", "text": block.text}
+    elif block.type == "tool_use":
+        out = {"type": "tool_use", "id": block.id, "name": block.name, "input": block.input}
+    else:
+        out = {"type": block.type}
+    if raw is not None:
+        out["raw"] = raw
+    return out
 
 
 def _ns_response(turn: dict, counter: list[int]) -> SimpleNamespace:
@@ -81,18 +90,99 @@ class RecordingClient:
     def _create(self, **kwargs):
         response = self.inner.messages.create(**kwargs)
         data = json.loads(self.path.read_text()) if self.path.exists() else {}
-        turn = {"content": [{k: v for k, v in block_to_dict(b).items() if k != "id"} for b in response.content]}
+        turn = {"content": [{k: v for k, v in block_to_dict(b).items() if k not in ("id", "raw")} for b in response.content]}
         data.setdefault(self.current or "unknown", []).append(turn)
         self.path.write_text(json.dumps(data, indent=2, ensure_ascii=False))
         return response
 
 
+class GeminiClient:
+    """Google Gemini behind the same `messages.create(...)` call the agent uses for Claude."""
+
+    URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+    def __init__(self, api_key: str, model: str, client: httpx.Client | None = None):
+        self.model = model
+        self.http = client or httpx.Client(timeout=60, headers={"x-goog-api-key": api_key})
+        self._ids = 0
+        self.messages = SimpleNamespace(create=self._create)
+
+    def _create(self, *, system: str, tools: list[dict], messages: list[dict], max_tokens: int = 1024, **_):
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": self._contents(messages),
+            "tools": [{"functionDeclarations": [
+                {"name": t["name"], "description": t["description"], "parameters": t["input_schema"]} for t in tools
+            ]}],
+            # room for the model's thinking as well as the reply
+            "generationConfig": {"maxOutputTokens": max(max_tokens, 4096)},
+        }
+        r = self.http.post(self.URL.format(model=self.model), json=body)
+        if r.status_code >= 400:
+            raise RuntimeError(f"Gemini API {r.status_code}: {r.text[:500]}")
+        data = r.json()
+        candidates = data.get("candidates") or []
+        if not candidates:
+            reason = data.get("promptFeedback", {}).get("blockReason", "no candidates")
+            raise RuntimeError(f"Gemini returned no answer ({reason})")
+        blocks = []
+        for part in candidates[0].get("content", {}).get("parts", []):
+            if part.get("thought"):
+                continue  # the model's private reasoning, not part of the reply
+            if "functionCall" in part:
+                self._ids += 1
+                call = part["functionCall"]
+                blocks.append(SimpleNamespace(type="tool_use", id=f"gem_{self._ids:05d}", name=call["name"],
+                                              input=call.get("args") or {}, raw=part))
+            elif part.get("text"):
+                blocks.append(SimpleNamespace(type="text", text=part["text"], raw=part))
+        stop = "tool_use" if any(b.type == "tool_use" for b in blocks) else "end_turn"
+        return SimpleNamespace(content=blocks, stop_reason=stop, usage=data.get("usageMetadata"))
+
+    @staticmethod
+    def _contents(messages: list[dict]) -> list[dict]:
+        names: dict[str, str] = {}  # tool_use id -> function name, for the matching functionResponse
+        out = []
+        for m in messages:
+            role = "user" if m["role"] == "user" else "model"
+            content = m["content"]
+            if isinstance(content, str):
+                parts = [{"text": content}]
+            else:
+                parts = []
+                for b in content:
+                    if b["type"] == "text":
+                        parts.append(b.get("raw") or {"text": b["text"]})
+                    elif b["type"] == "tool_use":
+                        names[b["id"]] = b["name"]
+                        parts.append(b.get("raw") or {"functionCall": {"name": b["name"], "args": b["input"]}})
+                    elif b["type"] == "tool_result":
+                        try:
+                            result = json.loads(b["content"])
+                        except (TypeError, ValueError):
+                            result = b["content"]
+                        if not isinstance(result, dict):
+                            result = {"result": result}
+                        parts.append({"functionResponse": {"name": names.get(b["tool_use_id"], "tool"), "response": result}})
+            if out and out[-1]["role"] == role:
+                out[-1]["parts"].extend(parts)
+            else:
+                out.append({"role": role, "parts": parts})
+        return out
+
+
 def make_client(settings, record_to: str | None = None):
+    """SCRIPT_FILE replays a recorded run. Otherwise LLM_PROVIDER picks the model: 'anthropic',
+    'gemini', or 'auto' (Claude if an Anthropic key is set, else Gemini)."""
     if settings.script_file and not record_to:
         return ScriptedClient.from_file(settings.script_file)
-    if not settings.anthropic_api_key:
-        raise RuntimeError("Set ANTHROPIC_API_KEY, or SCRIPT_FILE to replay a recorded conversation.")
-    import anthropic
+    provider = settings.resolved_provider()
+    if provider == "gemini":
+        client = GeminiClient(settings.gemini_api_key, settings.gemini_model)
+    elif provider == "anthropic":
+        import anthropic
 
-    client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
+        client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
+    else:
+        raise RuntimeError("Set GEMINI_API_KEY or ANTHROPIC_API_KEY in .env (or SCRIPT_FILE to replay a recorded run).")
     return RecordingClient(client, record_to) if record_to else client
