@@ -121,7 +121,7 @@ class GeminiClient:
             # room for the model's thinking as well as the reply
             "generationConfig": {"maxOutputTokens": max(max_tokens, 4096)},
         }
-        if self.thinking and self.model.startswith(("gemini-3", "gemini-4")):
+        if self.thinking and not self.model.startswith(("gemini-1", "gemini-2")):
             # a chat reply needs little reasoning; low thinking keeps replies fast
             body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": self.thinking}
         r = self._post(body)
