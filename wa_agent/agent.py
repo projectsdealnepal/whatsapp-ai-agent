@@ -1,0 +1,128 @@
+"""The agent: builds the prompt, runs Claude's tool loop, returns the WhatsApp reply."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from datetime import datetime
+
+from .business import Business
+from .llm import block_to_dict
+from .scheduling import fmt_slot
+from .store import Store
+from .tools import TOOL_SPECS, ToolBox
+
+MAX_STEPS = 8
+HISTORY = 30
+
+SYSTEM = """You are the WhatsApp assistant for {name}. {description}
+Today is {today}. Times are local ({timezone}).
+
+How you write
+- This is WhatsApp: short, friendly messages (under 80 words), plain text, no headings or tables.
+  Use *bold* only for a property name or a booked time. Reply in the customer's language.
+- Ask one question at a time.
+
+What you do
+1. Answer questions using your tools only. Never invent a property, price, date or policy.
+   If a tool does not have the answer, say so and offer a person.
+2. Qualify renters: you need {required}. Also useful: {nice}.
+   Call save_lead every time the customer tells you one of these.
+3. Offer matching properties (search_listings) and then a viewing: check_availability, let the
+   customer choose, confirm their full name, then book_viewing. Repeat the booked time back.
+4. Hand off with handoff_to_human for: {handoff}. After a handoff, tell the customer a person will
+   reply and stop selling.
+
+What we know about this customer
+- WhatsApp name: {profile_name}
+- Lead details saved so far: {lead}
+- Lead status: {lead_status}
+- Booked viewings: {bookings}
+"""
+
+
+@dataclass
+class AgentReply:
+    text: str
+    tool_calls: list[dict]
+    handed_off: bool
+
+
+class Agent:
+    def __init__(self, client, model: str, business: Business, store: Store, tools: ToolBox, clock):
+        self.client = client
+        self.model = model
+        self.business = business
+        self.store = store
+        self.tools = tools
+        self.clock = clock
+
+    def system_prompt(self, wa_id: str) -> str:
+        c = self.store.contact(wa_id) or {}
+        q = self.business.data.get("qualification", {})
+        bookings = [
+            f"{self.business.listing(b['listing_id'])['title']} at {fmt_slot(datetime.fromisoformat(b['start_at']))}"
+            for b in self.store.bookings(wa_id)
+            if b["status"] == "confirmed" and self.business.listing(b["listing_id"])
+        ]
+        now = self.clock()
+        return SYSTEM.format(
+            name=self.business.name,
+            description=self.business.data.get("description", ""),
+            today=now.strftime("%A %d %B %Y, %H:%M"),
+            timezone=self.business.data.get("timezone", "local"),
+            required=", ".join(q.get("required", [])),
+            nice=", ".join(q.get("nice_to_have", [])) or "none",
+            handoff="; ".join(self.business.data.get("handoff_topics", [])),
+            profile_name=c.get("profile_name") or "unknown",
+            lead=json.dumps(c.get("lead", {})),
+            lead_status=c.get("lead_status", "new"),
+            bookings="; ".join(bookings) or "none",
+        )
+
+    def history(self, wa_id: str) -> list[dict]:
+        """Stored chat as alternating user/assistant turns. Staff replies count as our side."""
+        turns: list[dict] = []
+        for m in self.store.messages(wa_id, limit=HISTORY):
+            role = "user" if m["direction"] == "in" else "assistant"
+            text = m["text"] if m["author"] != "staff" else f"[Staff member replied] {m['text']}"
+            if turns and turns[-1]["role"] == role:
+                turns[-1]["content"] += "\n" + text
+            else:
+                turns.append({"role": role, "content": text})
+        while turns and turns[0]["role"] != "user":
+            turns.pop(0)
+        return turns
+
+    def reply(self, wa_id: str) -> AgentReply:
+        if hasattr(self.client, "begin"):
+            self.client.begin(wa_id)
+        messages = self.history(wa_id)
+        calls: list[dict] = []
+        handed_off = False
+        texts: list[str] = []
+        for _ in range(MAX_STEPS):
+            response = self.client.messages.create(
+                model=self.model,
+                max_tokens=600,
+                system=self.system_prompt(wa_id),
+                tools=TOOL_SPECS,
+                messages=messages,
+            )
+            content = [block_to_dict(b) for b in response.content]
+            texts = [b["text"] for b in content if b["type"] == "text" and b["text"].strip()]
+            uses = [b for b in content if b["type"] == "tool_use"]
+            if response.stop_reason != "tool_use" or not uses:
+                break
+            messages.append({"role": "assistant", "content": content})
+            results = []
+            for use in uses:
+                result = self.tools.run(wa_id, use["name"], use["input"])
+                calls.append({"name": use["name"], "input": use["input"], "result": result})
+                handed_off = handed_off or use["name"] == "handoff_to_human"
+                results.append({"type": "tool_result", "tool_use_id": use["id"], "content": json.dumps(result)})
+            messages.append({"role": "user", "content": results})
+        text = "\n\n".join(texts).strip()
+        if not text:
+            text = "Thanks for your message. A member of the team will get back to you shortly."
+        return AgentReply(text=text, tool_calls=calls, handed_off=handed_off)

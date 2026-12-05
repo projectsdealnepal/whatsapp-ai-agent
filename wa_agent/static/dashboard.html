@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox · WhatsApp AI agent</title>
+<style>
+  :root {
+    --bg: #f5f6f4; --panel: #ffffff; --line: #e4e6e1; --ink: #1d2320; --muted: #6b736e;
+    --green: #128c4a; --green-soft: #e3f4e9; --blue: #2563c9; --blue-soft: #e5eefc;
+    --red: #c8372d; --red-soft: #fbe7e5; --amber: #a46300; --amber-soft: #fdf1dc;
+    --bubble-in: #ffffff; --bubble-ai: #dcf3e3; --bubble-staff: #dfe9fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color: var(--ink); background: var(--bg); height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 14px; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  header .biz { color: var(--muted); }
+  .chips { margin-left: auto; display: flex; gap: 8px; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+  .chip b { color: var(--ink); font-weight: 600; }
+  main { flex: 1; display: grid; grid-template-columns: 300px 1fr 320px; min-height: 0; }
+  aside, section { min-height: 0; }
+  /* list */
+  .list { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; }
+  .list h2, .side h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 16px 8px; }
+  .conv { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 12px 16px; border-bottom: 1px solid var(--line); cursor: pointer; font: inherit; color: inherit; }
+  .conv:hover { background: #fafbf9; }
+  .conv.active { background: var(--green-soft); }
+  .conv .top { display: flex; align-items: center; gap: 6px; }
+  .conv .name { font-weight: 600; }
+  .conv .preview { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .pill { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+  .pill.ai { background: var(--green-soft); color: var(--green); }
+  .pill.human { background: var(--blue-soft); color: var(--blue); }
+  .pill.alert { background: var(--red-soft); color: var(--red); }
+  .pill.lead { background: var(--amber-soft); color: var(--amber); margin-left: auto; }
+  .pill.booked { background: var(--green); color: #fff; margin-left: auto; }
+  /* thread */
+  .thread { display: flex; flex-direction: column; background: #efeae2; }
+  .thread-head { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .thread-head .who { font-weight: 650; font-size: 15px; }
+  .thread-head .num { color: var(--muted); font-size: 13px; }
+  .thread-head .actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  button.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 7px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+  .banner { margin: 12px 20px 0; padding: 10px 14px; border-radius: 10px; font-size: 13px; }
+  .banner.alert { background: var(--red-soft); color: var(--red); }
+  .banner.human { background: var(--blue-soft); color: var(--blue); }
+  .msgs { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 72%; padding: 8px 12px 6px; border-radius: 10px; box-shadow: 0 1px 1px rgba(0,0,0,.06); word-wrap: break-word; }
+  .msg .tx { white-space: pre-wrap; }
+  .msg.in { align-self: flex-start; background: var(--bubble-in); }
+  .msg.agent { align-self: flex-end; background: var(--bubble-ai); }
+  .msg.staff { align-self: flex-end; background: var(--bubble-staff); }
+  .msg .meta { font-size: 11px; color: var(--muted); margin-top: 2px; text-align: right; }
+  .msg .by { font-size: 11px; font-weight: 700; margin-bottom: 2px; }
+  .msg.agent .by { color: var(--green); }
+  .msg.staff .by { color: var(--blue); }
+  .composer { display: flex; gap: 8px; padding: 12px 20px; background: var(--panel); border-top: 1px solid var(--line); }
+  .composer textarea { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font: inherit; height: 42px; }
+  .composer .hint { font-size: 12px; color: var(--muted); align-self: center; }
+  .empty { margin: auto; color: var(--muted); }
+  /* side */
+  .side { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding-bottom: 20px; }
+  .card { margin: 0 16px 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .field { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 13px; }
+  .field .k { color: var(--muted); }
+  .field .v { text-align: right; font-weight: 550; }
+  .field .v.missing { color: #b9bdb9; font-weight: 400; }
+  .status-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .viewing { font-size: 13px; }
+  .viewing b { display: block; }
+  .act { font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 8px; }
+  .act:last-child { border: 0; }
+  .act .ic { width: 18px; text-align: center; }
+  .act .t { color: var(--muted); margin-left: auto; white-space: nowrap; }
+  .bar { height: 6px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar span { display: block; height: 100%; background: var(--green); border-radius: 99px; transition: width .4s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inbox</h1><span class="biz" id="biz"></span>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <aside class="list"><h2>Conversations</h2><div id="convs"></div></aside>
+  <section class="thread" id="thread"><div class="empty">Select a conversation</div></section>
+  <aside class="side" id="side"></aside>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = s => esc(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>");
+const time = iso => iso ? new Date(iso).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "";
+const FIELDS = [["name","Name"],["bedrooms","Bedrooms"],["max_rent","Budget"],["area","Area"],["move_in","Move-in"],["occupants","Who"],["employment","Work"],["pets","Pets"],["interested_in","Likes"]];
+const REQUIRED = ["name","bedrooms","max_rent","area","move_in"];
+const ICONS = {"tool:search_listings":"🏠","tool:search_faq":"📖","tool:save_lead":"📝","tool:check_availability":"📅","tool:book_viewing":"✅","tool:handoff_to_human":"🙋","handoff":"🙋","takeover":"👤","release":"🤖","crm":"🔗","crm_error":"⚠️","agent_error":"⚠️","waiting_for_staff":"💬"};
+let current = null, lastSig = "";
+
+async function api(path, opts) {
+  const r = await fetch(path, {headers: {"Content-Type": "application/json"}, ...opts});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+}
+
+function describe(e) {
+  const d = e.detail || {}, a = d.args || {}, r = d.result || {};
+  switch (e.kind) {
+    case "tool:search_listings": return `Searched listings${a.area ? " in " + a.area : ""}: ${r.count ?? 0} found`;
+    case "tool:search_faq": return `Checked FAQ: “${a.question}”`;
+    case "tool:save_lead": return `Saved lead: ${Object.keys(a).join(", ")}`;
+    case "tool:check_availability": return `Checked viewing slots${a.date ? " for " + a.date : ""}`;
+    case "tool:book_viewing": return r.booked ? `Booked viewing: ${r.when}` : `Booking refused: ${r.error}`;
+    case "tool:handoff_to_human": return `Handed to staff: ${a.reason}`;
+    case "handoff": return null;
+    case "crm": return `CRM updated (${d.crm}): ${d.status}`;
+    case "crm_error": return `CRM sync failed: ${d.error}`;
+    case "takeover": return "Staff took over";
+    case "release": return "Handed back to AI";
+    case "waiting_for_staff": return "Customer wrote while staff own the chat";
+    case "agent_error": return `Agent error: ${d.error}`;
+    default: return e.kind;
+  }
+}
+
+function pills(c) {
+  let p = c.needs_attention ? `<span class="pill alert">Needs you</span>` : c.mode === "human" ? `<span class="pill human">Staff</span>` : `<span class="pill ai">AI</span>`;
+  if (c.lead_status === "booked") p += `<span class="pill booked">Viewing booked</span>`;
+  else if (c.lead_status === "qualified") p += `<span class="pill lead">Qualified</span>`;
+  else if (c.lead_status === "qualifying") p += `<span class="pill lead">Qualifying</span>`;
+  return p;
+}
+
+async function loadList() {
+  const convs = await api("/api/conversations");
+  $("#convs").innerHTML = convs.map(c => `
+    <button class="conv ${c.wa_id === current ? "active" : ""}" data-id="${esc(c.wa_id)}">
+      <div class="top"><span class="name">${esc(c.lead.name || c.profile_name || "+" + c.wa_id)}</span>${pills(c)}</div>
+      <div class="preview">${esc(c.last_text || "")}</div>
+    </button>`).join("");
+  document.querySelectorAll(".conv").forEach(b => b.onclick = () => { current = b.dataset.id; lastSig = ""; loadList(); loadThread(); });
+  if (!current && convs.length) { current = convs[0].wa_id; loadList(); }
+}
+
+async function loadThread() {
+  if (!current) return;
+  const d = await api(`/api/conversations/${current}`);
+  const sig = JSON.stringify([d.messages.length, d.contact.mode, d.contact.needs_attention, d.contact.lead, d.activity.length, d.bookings.length]);
+  if (sig === lastSig) return;
+  lastSig = sig;
+  const c = d.contact, human = c.mode === "human";
+  const typed = $("#reply") ? $("#reply").value : "";
+  $("#thread").innerHTML = `
+    <div class="thread-head">
+      <div><div class="who">${esc(c.lead.name || c.profile_name || "Customer")}</div><div class="num">+${esc(c.wa_id)}</div></div>
+      <div class="actions">${human
+        ? `<button class="btn green" id="release">Hand back to AI</button>`
+        : `<button class="btn primary" id="takeover">Take over chat</button>`}</div>
+    </div>
+    ${c.needs_attention ? `<div class="banner alert"><b>Handed to you:</b> ${esc(c.handoff_reason || "")}. The AI has stopped replying in this chat.</div>`
+      : human ? `<div class="banner human">You are handling this chat. The AI will not reply until you hand it back.</div>` : ""}
+    <div class="msgs" id="msgs">${d.messages.map(m =>
+      `<div class="msg ${m.direction === "in" ? "in" : m.author}">` +
+      (m.author === "agent" ? `<div class="by">AI agent</div>` : m.author === "staff" ? `<div class="by">Staff</div>` : "") +
+      `<div class="tx">${wa(m.text)}</div><div class="meta">${time(m.created_at)}</div></div>`).join("")}</div>
+    <div class="composer">
+      <textarea id="reply" placeholder="${human ? "Reply as staff…" : "Type to reply (this takes over from the AI)…"}"></textarea>
+      <button class="btn primary" id="send">Send</button>
+    </div>`;
+  $("#reply").value = typed;
+  const msgs = $("#msgs"); msgs.scrollTop = msgs.scrollHeight;
+  if ($("#takeover")) $("#takeover").onclick = async () => { await api(`/api/conversations/${current}/takeover`, {method: "POST"}); refresh(); };
+  if ($("#release")) $("#release").onclick = async () => { await api(`/api/conversations/${current}/release`, {method: "POST"}); refresh(); };
+  $("#send").onclick = sendReply;
+  $("#reply").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendReply(); } };
+  renderSide(d);
+}
+
+async function sendReply() {
+  const text = $("#reply").value.trim();
+  if (!text) return;
+  try { await api(`/api/conversations/${current}/reply`, {method: "POST", body: JSON.stringify({text})}); $("#reply").value = ""; }
+  catch (e) { alert(e.message); }
+  refresh();
+}
+
+function renderSide(d) {
+  const c = d.contact, lead = c.lead;
+  const have = REQUIRED.filter(k => lead[k]).length;
+  const fmt = (k, v) => k === "max_rent" ? "£" + Number(v).toLocaleString() + "/mo" : k === "bedrooms" ? v + " bed"
+    : k === "move_in" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + "T12:00").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : v;
+  const isLead = Object.keys(lead).length > 0;
+  const acts = d.activity.map(e => [e, describe(e)]).filter(([, t]) => t);
+  $("#side").innerHTML = `
+    <h2>Lead</h2>
+    <div class="card">
+      <div class="status-row">${pills(c)}</div>
+      ${isLead ? `<div style="font-size:12px;color:var(--muted)">Qualified ${have}/${REQUIRED.length}</div>
+      <div class="bar"><span style="width:${have / REQUIRED.length * 100}%"></span></div>` : `<div style="font-size:12px;color:var(--muted)">Support request, not a sales lead yet</div>`}
+      <div style="margin-top:10px">${FIELDS.map(([k, label]) => `
+        <div class="field"><span class="k">${label}</span><span class="v ${lead[k] ? "" : "missing"}">${lead[k] ? esc(fmt(k, lead[k])) : "—"}</span></div>`).join("")}</div>
+      ${c.crm_id ? `<div style="font-size:12px;color:var(--muted);margin-top:8px">CRM record: ${esc(c.crm_id)}</div>` : ""}
+    </div>
+    <h2>Viewings</h2>
+    <div class="card">${d.bookings.length ? d.bookings.map(b => `<div class="viewing"><b>${esc(b.label)}</b>${esc(b.listing_title)}</div>`).join("<hr style='border:0;border-top:1px solid var(--line)'>") : `<span style="color:var(--muted);font-size:13px">None yet</span>`}</div>
+    <h2>What the AI did</h2>
+    <div class="card">${acts.length ? acts.map(([e, t]) => `<div class="act"><span class="ic">${ICONS[e.kind] || "•"}</span><span>${esc(t)}</span><span class="t">${time(e.created_at)}</span></div>`).join("") : `<span style="color:var(--muted);font-size:13px">Nothing yet</span>`}</div>`;
+}
+
+async function refresh() { try { await loadList(); await loadThread(); } catch (e) { console.error(e); } }
+
+api("/api/status").then(s => {
+  $("#biz").textContent = s.business;
+  $("#chips").innerHTML = `<span class="chip">WhatsApp: <b>${esc(s.whatsapp)}</b></span><span class="chip">CRM: <b>${esc(s.crm)}</b></span><span class="chip">Model: <b>${esc(s.model)}</b></span>`;
+});
+refresh();
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>

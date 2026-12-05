@@ -1,0 +1,40 @@
+{
+  "447700900123": [
+    {"content": [
+      {"type": "tool_use", "name": "search_listings", "input": {"area": "Ancoats", "max_rent": 1400, "bedrooms": 2}},
+      {"type": "tool_use", "name": "save_lead", "input": {"area": "Ancoats", "max_rent": 1400, "bedrooms": 2}}
+    ]},
+    {"content": [
+      {"type": "text", "text": "Hi Priya! Yes, we have two in Ancoats:\n\n*Cotton Mill Lofts*: £1,350/month, furnished loft, pet-friendly, free from 15 Jan\n*Murrays' Yard*: £1,395/month, balcony and concierge, free from 1 Feb\n\nWhen are you hoping to move in?"}
+    ]},
+    {"content": [
+      {"type": "tool_use", "name": "save_lead", "input": {"move_in": "2027-02-01", "occupants": "2 adults (couple)", "employment": "both full-time", "pets": "1 cat"}},
+      {"type": "tool_use", "name": "search_faq", "input": {"question": "Do you accept pets? pet deposit"}}
+    ]},
+    {"content": [
+      {"type": "text", "text": "Lovely! Cats are welcome at *Cotton Mill Lofts*: it's pet-friendly, with a £150 pet deposit. Murrays' Yard doesn't take pets, sorry.\n\nWould you like to view Cotton Mill Lofts?"}
+    ]},
+    {"content": [
+      {"type": "tool_use", "name": "check_availability", "input": {"date": "2026-12-08"}}
+    ]},
+    {"content": [
+      {"type": "text", "text": "Tuesday 8 Dec is wide open: any half hour from 10am to 4:30pm. Which time suits you? And could I take your full name for the booking?"}
+    ]},
+    {"content": [
+      {"type": "tool_use", "name": "save_lead", "input": {"name": "Priya Shah", "interested_in": "HL-101"}},
+      {"type": "tool_use", "name": "book_viewing", "input": {"listing_id": "HL-101", "start": "2026-12-08T14:00"}},
+      {"type": "tool_use", "name": "search_faq", "input": {"question": "What documents do I need to apply?"}}
+    ]},
+    {"content": [
+      {"type": "text", "text": "You're booked ✅\n*Cotton Mill Lofts*, *Tue 8 Dec, 2pm*. We'll meet you at the building in Ancoats.\n\nIf you'd like to apply afterwards, bring photo ID, proof of address and 3 months of payslips. See you Tuesday, Priya!"}
+    ]}
+  ],
+  "447700900456": [
+    {"content": [
+      {"type": "tool_use", "name": "handoff_to_human", "input": {"reason": "repair: no hot water", "summary": "Existing tenant at Burton Road reports the boiler has failed for the third time and there is no hot water. Frustrated; needs an urgent repair booked."}}
+    ]},
+    {"content": [
+      {"type": "text", "text": "I'm really sorry, Tom. No hot water is urgent, so I've passed this straight to our property team with the details. A member of the team will reply here shortly."}
+    ]}
+  ]
+}

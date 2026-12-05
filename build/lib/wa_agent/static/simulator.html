@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp simulator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #d9dbd5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .phone { width: 390px; height: 800px; background: #111; border-radius: 46px; padding: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .screen { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; background: #efeae2; }
+  .bar { background: #075e54; color: #fff; padding: 34px 14px 10px; display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #25d366; display: grid; place-items: center; font-weight: 700; }
+  .bar .t { font-weight: 600; }
+  .bar .s { font-size: 12px; opacity: .8; }
+  .chat { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px;
+          background-color: #efeae2; background-image: radial-gradient(#e2dccf 1px, transparent 1px); background-size: 18px 18px; }
+  .m { max-width: 82%; padding: 6px 9px 4px; border-radius: 8px; white-space: pre-wrap; word-wrap: break-word; box-shadow: 0 1px .5px rgba(0,0,0,.13); font-size: 14.5px; }
+  .m.out { align-self: flex-end; background: #d9fdd3; }
+  .m.in { align-self: flex-start; background: #fff; }
+  .m .tm { font-size: 10.5px; color: #667781; text-align: right; margin-top: 1px; }
+  .typing { align-self: flex-start; background: #fff; border-radius: 8px; padding: 8px 12px; color: #667781; font-size: 13px; display: none; }
+  .input { display: flex; gap: 6px; padding: 8px; background: #f0f2f5; }
+  .input input { flex: 1; border: 0; border-radius: 20px; padding: 10px 14px; font: inherit; outline: none; }
+  .input button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #00a884; color: #fff; font-size: 18px; cursor: pointer; }
+  .who { position: fixed; top: 12px; left: 12px; font-size: 12px; background: #fff; padding: 8px 10px; border-radius: 8px; }
+  .who input { width: 130px; font: inherit; }
+</style>
+</head>
+<body>
+<div class="who">Customer: <input id="name" value="Priya"> <input id="num" value="447700900123"></div>
+<div class="phone"><div class="screen">
+  <div class="bar"><div class="avatar" id="av">H</div><div><div class="t" id="biz">Business</div><div class="s">online</div></div></div>
+  <div class="chat" id="chat"><div class="typing" id="typing">typing…</div></div>
+  <div class="input"><input id="text" placeholder="Message" autocomplete="off"><button id="send">➤</button></div>
+</div></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = s => esc(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>");
+const tm = iso => new Date(iso).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+const params = new URLSearchParams(location.search);
+if (params.get("name")) $("#name").value = params.get("name");
+if (params.get("wa")) $("#num").value = params.get("wa");
+if (params.get("hideWho")) document.querySelector(".who").style.display = "none";
+let busy = false, pending = [];
+
+function render(messages) {
+  const chat = $("#chat"), typing = $("#typing");
+  chat.innerHTML = messages.map(m => `<div class="m ${m.direction === "in" ? "out" : "in"}">${wa(m.text)}<div class="tm">${tm(m.created_at)}${m.direction === "in" ? " ✓✓" : ""}</div></div>`).join("")
+    + pending.map(t => `<div class="m out">${wa(t)}<div class="tm">✓</div></div>`).join("");
+  chat.appendChild(typing);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function load() {
+  if (busy) return;
+  const r = await fetch(`/api/simulate/${$("#num").value}`);
+  if (r.ok) render((await r.json()).messages);
+}
+
+async function send() {
+  const text = $("#text").value.trim();
+  if (!text) return;
+  $("#text").value = "";
+  busy = true; pending = [text];
+  await load_render_pending();
+  $("#typing").style.display = "block";
+  $("#chat").scrollTop = $("#chat").scrollHeight;
+  const delay = Number(params.get("delay") || 0);  // demo only: show "typing…" a moment
+  if (delay) await new Promise(res => setTimeout(res, delay));
+  const r = await fetch("/api/simulate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({wa_id: $("#num").value, name: $("#name").value, text})});
+  const d = await r.json();
+  $("#typing").style.display = "none";
+  pending = []; busy = false;
+  render(d.messages);
+}
+async function load_render_pending() {
+  const r = await fetch(`/api/simulate/${$("#num").value}`);
+  render(r.ok ? (await r.json()).messages : []);
+}
+
+fetch("/api/status").then(r => r.json()).then(s => { $("#biz").textContent = s.business; $("#av").textContent = s.business[0]; }).catch(() => {});
+$("#send").onclick = send;
+$("#text").onkeydown = e => { if (e.key === "Enter") send(); };
+$("#num").onchange = load;
+load();
+setInterval(load, 1500);
+</script>
+</body>
+</html>
