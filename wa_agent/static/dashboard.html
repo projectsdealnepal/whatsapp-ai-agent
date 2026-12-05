@@ -97,7 +97,7 @@ const wa = s => esc(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>");
 const time = iso => iso ? new Date(iso).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "";
 const FIELDS = [["name","Name"],["bedrooms","Bedrooms"],["max_rent","Budget"],["area","Area"],["move_in","Move-in"],["occupants","Who"],["employment","Work"],["pets","Pets"],["interested_in","Likes"]];
 const REQUIRED = ["name","bedrooms","max_rent","area","move_in"];
-const ICONS = {"tool:search_listings":"🏠","tool:search_faq":"📖","tool:save_lead":"📝","tool:check_availability":"📅","tool:book_viewing":"✅","tool:handoff_to_human":"🙋","handoff":"🙋","takeover":"👤","release":"🤖","crm":"🔗","crm_error":"⚠️","agent_error":"⚠️","waiting_for_staff":"💬"};
+const ICONS = {"tool:search_listings":"🏠","tool:search_faq":"📖","tool:save_lead":"📝","tool:check_availability":"📅","tool:book_viewing":"✅","tool:handoff_to_human":"🙋","tool:flag_for_team":"❓","handoff":"🙋","takeover":"👤","release":"🤖","crm":"🔗","crm_error":"⚠️","agent_error":"⚠️","waiting_for_staff":"💬"};
 let current = null, lastSig = "";
 
 async function api(path, opts) {
@@ -115,6 +115,7 @@ function describe(e) {
     case "tool:check_availability": return `Checked viewing slots${a.date ? " for " + a.date : ""}`;
     case "tool:book_viewing": return r.booked ? `Booked viewing: ${r.when}` : `Booking refused: ${r.error}`;
     case "tool:handoff_to_human": return `Handed to staff: ${a.reason}`;
+    case "tool:flag_for_team": return `Asked the team: ${a.question}`;
     case "handoff": return null;
     case "crm": return `CRM updated (${d.crm}): ${d.status}`;
     case "crm_error": return `CRM sync failed: ${d.error}`;
@@ -160,7 +161,8 @@ async function loadThread() {
         ? `<button class="btn green" id="release">Hand back to AI</button>`
         : `<button class="btn primary" id="takeover">Take over chat</button>`}</div>
     </div>
-    ${c.needs_attention ? `<div class="banner alert"><b>Handed to you:</b> ${esc(c.handoff_reason || "")}. The AI has stopped replying in this chat.</div>`
+    ${c.needs_attention && !human ? `<div class="banner alert"><b>Question for the team:</b> ${esc(c.handoff_reason || "")}. The AI is still chatting; reply here or take over.</div>`
+      : c.needs_attention ? `<div class="banner alert"><b>Handed to you:</b> ${esc(c.handoff_reason || "")}. The AI has stopped replying in this chat.</div>`
       : human ? `<div class="banner human">You are handling this chat. The AI will not reply until you hand it back.</div>` : ""}
     <div class="msgs" id="msgs">${d.messages.map(m =>
       `<div class="msg ${m.direction === "in" ? "in" : m.author}">` +

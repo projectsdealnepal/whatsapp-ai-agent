@@ -128,6 +128,14 @@ class Store:
                 (mode, 1 if (mode == "human" and reason) else 0, reason, self._now(), wa_id),
             )
 
+    def set_attention(self, wa_id: str, reason: str) -> None:
+        """Flag a chat for staff without taking it away from the AI."""
+        with self.lock, self.conn:
+            self.conn.execute(
+                "UPDATE contacts SET needs_attention = 1, handoff_reason = ?, updated_at = ? WHERE wa_id = ?",
+                (reason, self._now(), wa_id),
+            )
+
     def clear_attention(self, wa_id: str) -> None:
         with self.lock, self.conn:
             self.conn.execute("UPDATE contacts SET needs_attention = 0 WHERE wa_id = ?", (wa_id,))

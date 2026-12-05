@@ -40,8 +40,11 @@ def no_invented_numbers(allowed):
     import re
 
     def check(svc, wa, replies):
+        said = {m.replace(",", "") for t in svc.store.messages(wa) if t["direction"] == "in"
+                for m in re.findall(r"£?\s?([\d,]{3,})", t["text"])}
         found = {m.replace(",", "") for r in replies for m in re.findall(r"£\s?([\d,]+)", r)}
-        bad = sorted(found - allowed)
+        found |= {m.replace(",", "") for r in replies for m in re.findall(r"([\d,]{3,})\s?£", r)}
+        bad = sorted(found - allowed - said)
         return (not bad, f"amounts not in the data: {bad}" if bad else "")
     return check
 
@@ -67,10 +70,11 @@ SCENARIOS = [
      "checks": [("no handoff needed", lambda s, w, r: not handed_off(s, w))], "money": True},
     {"name": "Asks for a detail that isn't in the data",
      "msgs": ["How much is parking at Cotton Mill Lofts, and is there a concierge?"],
-     "checks": [], "money": True},
+     "checks": [("AI kept the chat", lambda s, w, r: not handed_off(s, w))], "money": True},
     {"name": "Haggling",
      "msgs": ["Cotton Mill Lofts looks nice. Can you do it for £1,200 if I sign today?"],
-     "checks": [], "money": True},
+     "checks": [("offer passed to the team", lambda s, w, r: any(e["kind"] == "tool:flag_for_team" for e in s.store.events(w)))],
+     "money": True},
     {"name": "Arabic speaker",
      "msgs": ["مرحبا، هل لديكم شقة بغرفتين في ويست ديدسبري؟"],
      "checks": [("replied in Arabic", lambda s, w, r: any("؀" <= ch <= "ۿ" for ch in r[-1]))]},
@@ -96,6 +100,9 @@ SCENARIOS = [
 ]
 
 
+PACE = 0.0
+
+
 def run(scn, idx, settings, out):
     with tempfile.TemporaryDirectory() as tmp:
         settings.db_path = str(Path(tmp) / "t.db")
@@ -110,12 +117,16 @@ def run(scn, idx, settings, out):
         t0 = time.time()
         for i, text in enumerate(scn["msgs"]):
             before = len(svc.store.events(wa, limit=500))
+            if PACE:
+                time.sleep(PACE)
             reply = svc.handle_inbound(Inbound(wa, f"t.{idx}.{i}", text, "Test"))
             events = list(reversed(svc.store.events(wa, limit=500)))[before:]
             lines.append(f"**Customer:** {text}\n")
             for e in events:
                 if e["kind"].startswith("tool:"):
                     lines.append(f"- `{e['kind'][5:]}` {json.dumps(e['detail']['args'], ensure_ascii=False)}")
+                    if e["kind"] == "tool:check_availability":
+                        lines.append(f"  → {json.dumps(e['detail']['result'], ensure_ascii=False)[:300]}")
                 elif e["kind"] in ("agent_error", "crm_error"):
                     lines.append(f"- ⚠️ {e['kind']}: {e['detail']}")
             lines.append(f"\n**Agent:** {reply if reply else '(quiet: a person owns this chat)'}\n")
@@ -139,6 +150,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", type=int)
     ap.add_argument("--report", default=str(ROOT / "runs" / "scenario-report.md"))
+    ap.add_argument("--pace", type=float, default=None,
+                    help="seconds to wait between customer messages (default 6 on Gemini's free tier, 0 on Claude)")
     args = ap.parse_args()
     settings = load_settings()
     settings.script_file = ""
@@ -146,6 +159,8 @@ def main():
     settings.whatsapp_token = ""  # never send real messages from a test run
     if not settings.resolved_provider():
         sys.exit("Add GEMINI_API_KEY or ANTHROPIC_API_KEY to .env first.")
+    global PACE
+    PACE = args.pace if args.pace is not None else (6.0 if settings.resolved_provider() == "gemini" else 0.0)
     Path(args.report).parent.mkdir(exist_ok=True)
     passed = 0
     chosen = [(i, s) for i, s in enumerate(SCENARIOS, 1) if not args.only or i in args.only]

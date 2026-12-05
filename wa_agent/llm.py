@@ -159,9 +159,12 @@ class GeminiClient:
                     raise RuntimeError(f"Gemini did not answer within {self.http.timeout.read:.0f}s (3 tries)")
                 continue
             if r.status_code in (429, 500, 503) and attempt < 2:
+                import re
                 import time
 
-                time.sleep(2 * (attempt + 1))  # busy or rate-limited: wait and retry
+                # Google says how long to wait ("retryDelay": "23s"); default to a short pause
+                m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
+                time.sleep(min(int(m.group(1)) + 1, 60) if m else 3 * (attempt + 1))
                 continue
             return r
         return r

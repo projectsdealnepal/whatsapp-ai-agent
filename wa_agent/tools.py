@@ -73,6 +73,17 @@ TOOL_SPECS = [
         },
     },
     {
+        "name": "flag_for_team",
+        "description": "Ask the team something you can't answer from your tools (a detail not in the listing, a rent offer, a special request) WITHOUT stopping the chat. Tell the customer you've asked and will come back to them, then keep helping.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "question": {"type": "string", "description": "What the team needs to answer or decide"},
+            },
+            "required": ["question"],
+        },
+    },
+    {
         "name": "handoff_to_human",
         "description": "Pass the chat to a staff member. Use for complaints, repairs, deposits, arrears, legal questions, anything you cannot answer from your tools, or when the customer asks for a person.",
         "input_schema": {
@@ -149,7 +160,12 @@ class ToolBox:
                 note = None
         else:
             slots, note = self.scheduler.next_slots(limit=6), None
-        out = {"slots": [{"start": s.isoformat(timespec="minutes"), "label": fmt_slot(s)} for s in slots[:8]]}
+        if date and not note:
+            # every free time that day, so "Tuesday at 2pm" can be found
+            out = {"date": slots[0].strftime("%A %d %B"), "free_times": [s.strftime("%H:%M") for s in slots],
+                   "book_with_start": f"{slots[0].date().isoformat()}T<time>"}
+        else:
+            out = {"slots": [{"start": s.isoformat(timespec="minutes"), "label": fmt_slot(s)} for s in slots[:8]]}
         if note:
             out["note"] = note
         return out
@@ -185,6 +201,10 @@ class ToolBox:
             "when": fmt_slot(when),
             "meet_at": f"{listing['title'].split(',')[0]}, {listing['area']}",
         }
+
+    def _flag_for_team(self, wa_id, question):
+        self.store.set_attention(wa_id, question)
+        return {"flagged": True, "tell_customer": "You've asked the team; they'll reply here during office hours. Keep helping with anything else."}
 
     def _handoff_to_human(self, wa_id, reason, summary):
         self.store.set_mode(wa_id, "human", reason)

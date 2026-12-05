@@ -158,3 +158,19 @@ def test_hubspot_creates_contact_then_updates_and_notes():
     note = calls[-1][2]
     assert note["associations"][0]["to"]["id"] == "901"
     assert note["properties"]["hs_note_body"] == "Viewing booked"
+
+
+def test_availability_lists_the_whole_day(make_env):
+    svc, *_ = make_env()
+    svc.store.upsert_contact("1", "A", inbound=True)
+    r = svc.tools.run("1", "check_availability", {"date": "2026-12-08"})
+    assert r["free_times"][0] == "10:00" and r["free_times"][-1] == "16:30"
+    assert "14:00" in r["free_times"]  # afternoon slots are no longer cut off
+
+
+def test_flag_for_team_keeps_the_ai_in_the_chat(make_env):
+    svc, *_ = make_env()
+    svc.store.upsert_contact("1", "A", inbound=True)
+    assert svc.tools.run("1", "flag_for_team", {"question": "Offer £1,200 on HL-101"})["flagged"]
+    c = svc.store.contact("1")
+    assert c["mode"] == "bot" and c["needs_attention"] and "1,200" in c["handoff_reason"]
