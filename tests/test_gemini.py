@@ -53,13 +53,13 @@ def test_gemini_tool_loop_round_trip(make_env):
 
 def test_gemini_error_is_reported():
     def handler(request):
-        return httpx.Response(429, json={"error": {"message": "quota"}})
+        return httpx.Response(403, json={"error": {"message": "key not valid"}})
 
     gem = GeminiClient("key", "m", client=httpx.Client(transport=httpx.MockTransport(handler)))
     try:
         gem.messages.create(system="s", tools=[], messages=[{"role": "user", "content": "hi"}])
     except RuntimeError as exc:
-        assert "429" in str(exc)
+        assert "403" in str(exc)
     else:
         raise AssertionError("expected an error")
 

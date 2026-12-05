@@ -101,9 +101,13 @@ class GeminiClient:
 
     URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
-    def __init__(self, api_key: str, model: str, client: httpx.Client | None = None):
+    def __init__(self, api_key: str, model: str, client: httpx.Client | None = None,
+                 thinking: str = "low", timeout: float = 120):
         self.model = model
-        self.http = client or httpx.Client(timeout=60, headers={"x-goog-api-key": api_key})
+        self.thinking = thinking  # Gemini 3+: "minimal", "low", "medium" or "high"; "" to leave it to the model
+        self.http = client or httpx.Client(
+            timeout=httpx.Timeout(timeout, connect=15), headers={"x-goog-api-key": api_key}
+        )
         self._ids = 0
         self.messages = SimpleNamespace(create=self._create)
 
@@ -113,11 +117,17 @@ class GeminiClient:
             "contents": self._contents(messages),
             "tools": [{"functionDeclarations": [
                 {"name": t["name"], "description": t["description"], "parameters": t["input_schema"]} for t in tools
-            ]}],
+            ]}] if tools else [],
             # room for the model's thinking as well as the reply
             "generationConfig": {"maxOutputTokens": max(max_tokens, 4096)},
         }
-        r = self.http.post(self.URL.format(model=self.model), json=body)
+        if self.thinking and self.model.startswith(("gemini-3", "gemini-4")):
+            # a chat reply needs little reasoning; low thinking keeps replies fast
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": self.thinking}
+        r = self._post(body)
+        if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in body["generationConfig"]:
+            body["generationConfig"].pop("thinkingConfig")  # model doesn't take this setting
+            r = self._post(body)
         if r.status_code >= 400:
             raise RuntimeError(f"Gemini API {r.status_code}: {r.text[:500]}")
         data = r.json()
@@ -138,6 +148,23 @@ class GeminiClient:
                 blocks.append(SimpleNamespace(type="text", text=part["text"], raw=part))
         stop = "tool_use" if any(b.type == "tool_use" for b in blocks) else "end_turn"
         return SimpleNamespace(content=blocks, stop_reason=stop, usage=data.get("usageMetadata"))
+
+    def _post(self, body: dict) -> httpx.Response:
+        url = self.URL.format(model=self.model)
+        for attempt in range(3):
+            try:
+                r = self.http.post(url, json=body)
+            except httpx.TimeoutException:
+                if attempt == 2:
+                    raise RuntimeError(f"Gemini did not answer within {self.http.timeout.read:.0f}s (3 tries)")
+                continue
+            if r.status_code in (429, 500, 503) and attempt < 2:
+                import time
+
+                time.sleep(2 * (attempt + 1))  # busy or rate-limited: wait and retry
+                continue
+            return r
+        return r
 
     @staticmethod
     def _contents(messages: list[dict]) -> list[dict]:
@@ -178,7 +205,7 @@ def make_client(settings, record_to: str | None = None):
         return ScriptedClient.from_file(settings.script_file)
     provider = settings.resolved_provider()
     if provider == "gemini":
-        client = GeminiClient(settings.gemini_api_key, settings.gemini_model)
+        client = GeminiClient(settings.gemini_api_key, settings.gemini_model, thinking=settings.gemini_thinking)
     elif provider == "anthropic":
         import anthropic
 

@@ -30,6 +30,7 @@ class Settings:
     # Gemini (optional alternative to Claude)
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.8-flash"
+    gemini_thinking: str = "low"
     # 'auto' (Claude if its key is set, else Gemini), 'anthropic' or 'gemini'
     llm_provider: str = "auto"
     # Replay recorded model turns instead of calling Claude (tests and the demo video)
@@ -100,6 +101,7 @@ def load_settings(env_file: Path | None = None) -> Settings:
         script_file=e("SCRIPT_FILE", ""),
         gemini_api_key=e("GEMINI_API_KEY", ""),
         gemini_model=e("GEMINI_MODEL", "gemini-3.8-flash"),
+        gemini_thinking=e("GEMINI_THINKING", "low"),
         llm_provider=e("LLM_PROVIDER", "auto"),
         whatsapp_token=e("WHATSAPP_TOKEN", ""),
         whatsapp_phone_number_id=e("WHATSAPP_PHONE_NUMBER_ID", ""),
