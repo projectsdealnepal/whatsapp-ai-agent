@@ -1,0 +1,541 @@
+{
+  "name": "Dr Hass Clinic",
+  "kind": "services",
+  "description": "A doctor-led aesthetic clinic at 27 Hill Street, Mayfair, London W1J 5LP, known for Endolift, XERF, profile balancing and non-surgical face lifts.",
+  "timezone": "Europe/London",
+  "currency": "£",
+  "locations": [],
+  "booking": {
+    "noun": "consultation",
+    "item_noun": "treatment",
+    "customer_noun": "new clients"
+  },
+  "booking_hours": {
+    "days": [
+      "Mon",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "start": "09:00",
+    "end": "19:00",
+    "slot_minutes": 30,
+    "booking_window_days": 14
+  },
+  "office_hours_text": "open 9am to 7pm, closed Tuesdays",
+  "lead_fields": [
+    {
+      "name": "interest",
+      "description": "Treatment or concern they want help with",
+      "required": true
+    },
+    {
+      "name": "consult_type",
+      "description": "In-clinic (£100, 30 min) or video (£50, 15 min) consultation"
+    },
+    {
+      "name": "timescale",
+      "description": "When they'd like treatment, e.g. before an event"
+    }
+  ],
+  "handoff_topics": [
+    "complications or concerns after a treatment",
+    "complaints",
+    "medical history, pregnancy or medication questions",
+    "anyone who asks for a person"
+  ],
+  "assistant_rules": [
+    "Never give medical advice, diagnose, or say whether a treatment is suitable or safe for someone. Suitability is decided by the clinician at a consultation.",
+    "Prices marked 'from' are starting prices; the final price is confirmed at consultation.",
+    "If someone describes severe pain, swelling, bleeding, an allergic reaction, or trouble breathing or swallowing, use handoff_to_human straight away and tell them to call the clinic now, or 999 / NHS 111 if it is urgent.",
+    "Consultations: in clinic with Dr Hass, 30 minutes, £100; or video, 15 minutes, £50. The consultation fee is deducted from any treatment booked.",
+    "Signature packages (profile balancing, masculinisation, non-surgical face lift) are tailored and quoted at consultation.",
+    "Male anti-wrinkle treatments have a £50 surcharge."
+  ],
+  "services": [
+    {
+      "id": "consult-clinic",
+      "name": "Consultation with Dr Hass in clinic (30 min)",
+      "category": "Consultations",
+      "price": "£100",
+      "price_from": 100
+    },
+    {
+      "id": "consult-video",
+      "name": "Video consultation (15 min)",
+      "category": "Consultations",
+      "price": "£50",
+      "price_from": 50
+    },
+    {
+      "id": "endolift-face",
+      "name": "Endolift full face",
+      "category": "Endolift",
+      "price": "£2,495",
+      "price_from": 2495,
+      "description": "Fine laser fibre treatment for laxity of the lower face and neck.",
+      "aliases": [
+        "endolift",
+        "jowls",
+        "sagging"
+      ]
+    },
+    {
+      "id": "endolift-face-neck",
+      "name": "Endolift full face + extended neck",
+      "category": "Endolift",
+      "price": "£2,995",
+      "price_from": 2995
+    },
+    {
+      "id": "endolift-jaw",
+      "name": "Endolift jawline & under chin",
+      "category": "Endolift",
+      "price": "£1,900",
+      "price_from": 1900,
+      "aliases": [
+        "double chin",
+        "jawline"
+      ]
+    },
+    {
+      "id": "endolift-chin",
+      "name": "Endolift under chin",
+      "category": "Endolift",
+      "price": "£1,495",
+      "price_from": 1495
+    },
+    {
+      "id": "endolift-neck",
+      "name": "Endolift neck + décolletage",
+      "category": "Endolift",
+      "price": "£1,700",
+      "price_from": 1700
+    },
+    {
+      "id": "endolift-malar",
+      "name": "Endolift malar bags (specialist)",
+      "category": "Endolift",
+      "price": "£1,200",
+      "price_from": 1200,
+      "aliases": [
+        "festoons",
+        "eye bags"
+      ]
+    },
+    {
+      "id": "xerf-face",
+      "name": "XERF full face",
+      "category": "XERF",
+      "price": "£2,499",
+      "price_from": 2499,
+      "description": "Needle-free monopolar radiofrequency for the face and neck.",
+      "aliases": [
+        "xerf",
+        "radiofrequency",
+        "skin tightening"
+      ]
+    },
+    {
+      "id": "xerf-face-neck",
+      "name": "XERF full face + extended neck",
+      "category": "XERF",
+      "price": "£2,999",
+      "price_from": 2999
+    },
+    {
+      "id": "xerf-body",
+      "name": "XERF body",
+      "category": "XERF",
+      "price": "£2,999",
+      "price_from": 2999
+    },
+    {
+      "id": "nsfl",
+      "name": "Non-surgical face lift",
+      "category": "Signature",
+      "price": "from £900",
+      "price_from": 900,
+      "description": "One plan for the whole face; tailored and quoted at consultation.",
+      "aliases": [
+        "face lift",
+        "liquid facelift"
+      ]
+    },
+    {
+      "id": "profile",
+      "name": "Profile balancing",
+      "category": "Signature",
+      "price": "from £750",
+      "price_from": 750,
+      "description": "Nose, chin, lips and jawline in proportion; quoted at consultation."
+    },
+    {
+      "id": "masc",
+      "name": "Masculinisation package",
+      "category": "Signature",
+      "price": "from £700",
+      "price_from": 700
+    },
+    {
+      "id": "aw-1",
+      "name": "Anti-wrinkle, 1 area",
+      "category": "Anti-wrinkle",
+      "price": "£200",
+      "price_from": 200,
+      "aliases": [
+        "botox",
+        "wrinkles",
+        "frown lines",
+        "forehead"
+      ]
+    },
+    {
+      "id": "aw-2",
+      "name": "Anti-wrinkle, 2 areas",
+      "category": "Anti-wrinkle",
+      "price": "£250",
+      "price_from": 250,
+      "aliases": [
+        "botox"
+      ]
+    },
+    {
+      "id": "aw-3",
+      "name": "Anti-wrinkle, 3 areas",
+      "category": "Anti-wrinkle",
+      "price": "£300",
+      "price_from": 300,
+      "aliases": [
+        "botox"
+      ]
+    },
+    {
+      "id": "aw-extra",
+      "name": "Anti-wrinkle additional area (brow lift, bunny lines, peri-oral lines, downturned smile, dimpled chin)",
+      "category": "Anti-wrinkle",
+      "price": "£50",
+      "price_from": 50
+    },
+    {
+      "id": "gummy",
+      "name": "Gummy smile",
+      "category": "Advanced Botox",
+      "price": "£200",
+      "price_from": 200
+    },
+    {
+      "id": "migraine",
+      "name": "Botox for migraines",
+      "category": "Advanced Botox",
+      "price": "£350",
+      "price_from": 350
+    },
+    {
+      "id": "masseter",
+      "name": "Masseter Botox",
+      "category": "Advanced Botox",
+      "price": "£350",
+      "price_from": 350,
+      "aliases": [
+        "jaw slimming",
+        "teeth grinding",
+        "bruxism"
+      ]
+    },
+    {
+      "id": "nefertiti",
+      "name": "Nefertiti neck lift",
+      "category": "Advanced Botox",
+      "price": "£350",
+      "price_from": 350
+    },
+    {
+      "id": "sweat",
+      "name": "Excessive sweating (hyperhidrosis)",
+      "category": "Advanced Botox",
+      "price": "£450",
+      "price_from": 450,
+      "aliases": [
+        "sweating"
+      ]
+    },
+    {
+      "id": "trapezius",
+      "name": "Botox for trapezius muscle",
+      "category": "Advanced Botox",
+      "price": "from £500",
+      "price_from": 500
+    },
+    {
+      "id": "calf",
+      "name": "Calf slimming",
+      "category": "Advanced Botox",
+      "price": "from £500",
+      "price_from": 500
+    },
+    {
+      "id": "filler-1",
+      "name": "Dermal filler 1 ml (cheeks, temples, nasolabial folds, marionette lines, chin, jaw)",
+      "category": "Fillers",
+      "price": "£300",
+      "price_from": 300,
+      "aliases": [
+        "filler",
+        "cheek filler",
+        "jaw filler",
+        "chin filler"
+      ]
+    },
+    {
+      "id": "filler-2",
+      "name": "Dermal filler 2 ml",
+      "category": "Fillers",
+      "price": "£500",
+      "price_from": 500
+    },
+    {
+      "id": "filler-3",
+      "name": "Dermal filler 3 ml",
+      "category": "Fillers",
+      "price": "£700",
+      "price_from": 700
+    },
+    {
+      "id": "filler-4",
+      "name": "Dermal filler 4 ml",
+      "category": "Fillers",
+      "price": "£900",
+      "price_from": 900
+    },
+    {
+      "id": "tear",
+      "name": "Tear trough filler",
+      "category": "Fillers",
+      "price": "£400",
+      "price_from": 400,
+      "aliases": [
+        "under eye",
+        "dark circles"
+      ]
+    },
+    {
+      "id": "tear-groove",
+      "name": "Tear trough and groove",
+      "category": "Fillers",
+      "price": "£650",
+      "price_from": 650
+    },
+    {
+      "id": "tear-complete",
+      "name": "Tear trough complete",
+      "category": "Fillers",
+      "price": "£850",
+      "price_from": 850
+    },
+    {
+      "id": "lips",
+      "name": "Lip filler",
+      "category": "Fillers",
+      "price": "£350",
+      "price_from": 350,
+      "aliases": [
+        "lips"
+      ]
+    },
+    {
+      "id": "nose",
+      "name": "Nose filler",
+      "category": "Fillers",
+      "price": "£450",
+      "price_from": 450,
+      "aliases": [
+        "non-surgical rhinoplasty"
+      ]
+    },
+    {
+      "id": "hands",
+      "name": "Hand rejuvenation",
+      "category": "Fillers",
+      "price": "£450",
+      "price_from": 450
+    },
+    {
+      "id": "dissolve",
+      "name": "Filler dissolving (hyaluronidase)",
+      "category": "Fillers",
+      "price": "£200 per area",
+      "price_from": 200
+    },
+    {
+      "id": "lipo-focused",
+      "name": "Laser liposuction, focused area",
+      "category": "Body",
+      "price": "£2,995",
+      "price_from": 2995
+    },
+    {
+      "id": "lipo-contour",
+      "name": "Laser liposuction, body contouring",
+      "category": "Body",
+      "price": "£3,995",
+      "price_from": 3995
+    },
+    {
+      "id": "lipo-comp",
+      "name": "Laser liposuction, comprehensive body",
+      "category": "Body",
+      "price": "£4,800",
+      "price_from": 4800
+    },
+    {
+      "id": "endobody-focused",
+      "name": "Endolift body, focused area",
+      "category": "Body",
+      "price": "£1,995",
+      "price_from": 1995
+    },
+    {
+      "id": "endobody-contour",
+      "name": "Endolift body contouring",
+      "category": "Body",
+      "price": "£2,995",
+      "price_from": 2995
+    },
+    {
+      "id": "endobody-comp",
+      "name": "Endolift comprehensive body",
+      "category": "Body",
+      "price": "£3,800",
+      "price_from": 3800
+    },
+    {
+      "id": "aqualyx",
+      "name": "Fat dissolving (Aqualyx)",
+      "category": "Body",
+      "price": "£300 for 1 session / £800 for 3",
+      "price_from": 300
+    },
+    {
+      "id": "profhilo",
+      "name": "Profhilo",
+      "category": "Skin boosters",
+      "price": "£300 for 1 session / £550 for 2",
+      "price_from": 300
+    },
+    {
+      "id": "pn",
+      "name": "Polynucleotides",
+      "category": "Skin boosters",
+      "price": "£300 for 1 session / £550 for 2",
+      "price_from": 300
+    },
+    {
+      "id": "sunekos",
+      "name": "Sunekos",
+      "category": "Skin boosters",
+      "price": "£350 for 1 session / £650 for 2",
+      "price_from": 350
+    },
+    {
+      "id": "profhilo-body",
+      "name": "Profhilo body",
+      "category": "Skin boosters",
+      "price": "£300 per syringe",
+      "price_from": 300
+    },
+    {
+      "id": "peel-meso",
+      "name": "Mesoestetic peel",
+      "category": "Skin",
+      "price": "£150",
+      "price_from": 150,
+      "aliases": [
+        "chemical peel"
+      ]
+    },
+    {
+      "id": "peel-obagi",
+      "name": "Obagi Blue Peel Radiance",
+      "category": "Skin",
+      "price": "£200",
+      "price_from": 200
+    },
+    {
+      "id": "microneedling",
+      "name": "Microneedling (Mesoestetic product included)",
+      "category": "Skin",
+      "price": "£200",
+      "price_from": 200
+    },
+    {
+      "id": "calecim",
+      "name": "Calecim PTT-6 hair treatment (includes microneedling)",
+      "category": "Skin",
+      "price": "£250",
+      "price_from": 250,
+      "aliases": [
+        "hair loss",
+        "thinning hair"
+      ]
+    },
+    {
+      "id": "skin-consult",
+      "name": "Skin consultation (products and treatments not included)",
+      "category": "Skin",
+      "price": "£100",
+      "price_from": 100
+    },
+    {
+      "id": "cryopen",
+      "name": "Cryopen lesion removal",
+      "category": "Skin",
+      "price": "from £79 first lesion, £39 each additional",
+      "price_from": 79,
+      "aliases": [
+        "skin tag",
+        "mole",
+        "wart"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What are your opening hours?",
+      "a": "Monday and Wednesday to Sunday, 9am to 7pm. Closed on Tuesdays."
+    },
+    {
+      "q": "Where are you?",
+      "a": "27 Hill Street, Mayfair, London W1J 5LP."
+    },
+    {
+      "q": "Is the consultation fee refundable?",
+      "a": "The consultation fee is deducted from the cost of any treatment you book."
+    },
+    {
+      "q": "Do you have a new client offer?",
+      "a": "Signing up to the newsletter gives £100 off a first treatment of £1,000 or more, or £50 off one from £500."
+    },
+    {
+      "q": "How is the price agreed?",
+      "a": "Your plan and cost are agreed with you before anything is booked."
+    }
+  ],
+  "examples": [
+    "How much is Endolift for my jawline?",
+    "Do you do lip filler? What does it cost?",
+    "Can I do a video consultation first?",
+    "I had filler last week and one side is really swollen",
+    "Are you open on Tuesday?"
+  ],
+  "source": {
+    "website": "https://www.drhassclinic.co.uk",
+    "pages": [
+      "https://drhassclinic.co.uk/fees/"
+    ],
+    "retrieved": "2026-12-06"
+  },
+  "demo_note": "Treatments and prices are copied from your public website on 6 December 2026. The appointment calendar is a sample, not your real diary."
+}

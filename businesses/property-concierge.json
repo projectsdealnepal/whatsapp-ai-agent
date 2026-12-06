@@ -1,0 +1,220 @@
+{
+ "name": "Property Concierge",
+ "kind": "lettings",
+ "description": "A Dubai real estate brokerage founded in 2006, helping people rent, buy, sell and manage homes across 160+ communities.",
+ "timezone": "Asia/Dubai",
+ "currency": "AED ",
+ "rent_period": "year",
+ "booking": {
+  "noun": "viewing",
+  "item_noun": "property",
+  "customer_noun": "renters and buyers"
+ },
+ "viewing_hours": {
+  "days": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat"
+  ],
+  "start": "09:00",
+  "end": "18:30",
+  "slot_minutes": 30,
+  "booking_window_days": 10
+ },
+ "office_hours_text": "office hours Mon–Sat 9:00–18:30 (closed Sunday)",
+ "lead_fields": [
+  {
+   "name": "deal",
+   "description": "Renting or buying",
+   "required": true
+  },
+  {
+   "name": "bedrooms",
+   "type": "integer",
+   "description": "Bedrooms wanted (0 for studio)",
+   "required": true
+  },
+  {
+   "name": "budget",
+   "type": "number",
+   "description": "Budget in AED (yearly rent, or purchase price)",
+   "required": true
+  },
+  {
+   "name": "area",
+   "description": "Preferred community or area",
+   "required": true
+  },
+  {
+   "name": "timeline",
+   "description": "Move-in or purchase date"
+  },
+  {
+   "name": "purpose",
+   "description": "To live in or as an investment"
+  },
+  {
+   "name": "finance",
+   "description": "Cash or mortgage (buyers)"
+  }
+ ],
+ "handoff_topics": [
+  "landlords wanting to list, sell or have their property managed",
+  "complaints or issues with an existing tenancy or managed property",
+  "legal disputes, RERA or Ejari problems",
+  "anyone who asks for a person"
+ ],
+ "assistant_rules": [
+  "Rents are per year, in AED. Say 'per year' with every rent.",
+  "Never say a price is negotiable, and never quote fees, commission, cheque terms or service charges that are not in your tools. If asked, use flag_for_team.",
+  "Listings change daily. The listings in your tools are a sample from the website; say the team can share more that match.",
+  "Do not give legal, visa, mortgage or investment-return advice. Offer a call with an advisor instead.",
+  "Landlords who want to sell or let their property get a free valuation; collect their details and use handoff_to_human so an advisor calls them."
+ ],
+ "faq": [
+  {
+   "q": "Where is your office?",
+   "a": "Office 908 A, Ibn Battuta Gate, Jabal Ali, Dubai. Phone +971 4 422 7900, email hello@propertyconcierge.ae. Open Mon–Sat 9:00–18:30, closed Sunday."
+  },
+  {
+   "q": "What costs do I pay when buying a ready property?",
+   "a": "Example on our website for an AED 2,000,000 ready property: DLD transfer fee 4% (AED 80,000), DLD admin and title deed about AED 580, trustee fee AED 4,200 incl. VAT, agency commission 2% + 5% VAT (AED 42,000). Total about AED 2,126,780. Mortgage and valuation fees are extra."
+  },
+  {
+   "q": "Do you manage properties?",
+   "a": "Yes. There are three management packages (Silver, Gold and Platinum), from 5% of the annual rent."
+  },
+  {
+   "q": "Can you value my property?",
+   "a": "Yes, valuations are free."
+  },
+  {
+   "q": "Which areas do you cover?",
+   "a": "160+ communities, including Downtown Dubai, Dubai Marina, Palm Jumeirah, Business Bay, JBR, Dubai Hills Estate and JVC."
+  }
+ ],
+ "listings": [
+  {
+   "id": "PC-890",
+   "title": "St. Regis Residences, 1-bed apartment",
+   "deal": "sale",
+   "type": "Apartment",
+   "area": "Downtown Dubai",
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "size_sqft": 1377,
+   "price": 3100000,
+   "link": "https://www.propertyconcierge.ae/property.html#p-890",
+   "permit": "71464782173"
+  },
+  {
+   "id": "PC-420",
+   "title": "The Fairmont Palm Residences, 4-bed penthouse",
+   "deal": "sale",
+   "type": "Penthouse",
+   "area": "Palm Jumeirah",
+   "bedrooms": 4,
+   "bathrooms": 6,
+   "size_sqft": 4976,
+   "price": 16000000,
+   "link": "https://www.propertyconcierge.ae/property.html#p-420",
+   "permit": "7165408590"
+  },
+  {
+   "id": "PC-948",
+   "title": "Sadaf, 3-bed apartment",
+   "deal": "sale",
+   "type": "Apartment",
+   "area": "Jumeirah Beach Residence (JBR)",
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "size_sqft": 1877,
+   "price": 2800000,
+   "link": "https://www.propertyconcierge.ae/property.html#p-948",
+   "permit": "7115654900"
+  },
+  {
+   "id": "PC-632",
+   "title": "Hillside Residences, 2-bed apartment",
+   "deal": "sale",
+   "type": "Apartment",
+   "area": "Wasl Gate",
+   "bedrooms": 2,
+   "bathrooms": 3,
+   "size_sqft": 1243,
+   "price": 1650000,
+   "link": "https://www.propertyconcierge.ae/property.html#p-632",
+   "permit": "71546879530"
+  },
+  {
+   "id": "PC-814",
+   "title": "Peninsula, 1-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Business Bay",
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "size_sqft": 639,
+   "rent": 105000,
+   "link": "https://www.propertyconcierge.ae/property.html#p-814",
+   "permit": "71406172269"
+  },
+  {
+   "id": "PC-806",
+   "title": "The Grandeur Residences, 2-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Palm Jumeirah",
+   "bedrooms": 2,
+   "bathrooms": 3,
+   "size_sqft": 1757,
+   "rent": 190000,
+   "link": "https://www.propertyconcierge.ae/property.html#p-806",
+   "permit": "7182697410"
+  },
+  {
+   "id": "PC-770",
+   "title": "Type F1 Villa, 4-bed villa",
+   "deal": "rent",
+   "type": "Villa",
+   "area": "Jebel Ali Village",
+   "bedrooms": 4,
+   "bathrooms": 5,
+   "size_sqft": 6889,
+   "rent": 420000,
+   "link": "https://www.propertyconcierge.ae/property.html#p-770",
+   "permit": "69916997010"
+  },
+  {
+   "id": "PC-986",
+   "title": "Parkside Views, 1-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Dubai Hills Estate",
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "size_sqft": 704,
+   "rent": 90000,
+   "link": "https://www.propertyconcierge.ae/property.html#p-986",
+   "permit": "71525260139"
+  }
+ ],
+ "examples": [
+  "Looking for a 1-bed to rent in Business Bay, budget 110k",
+  "What does it cost to buy a 2M apartment?",
+  "Any villas for rent in Jebel Ali?",
+  "Can I view the Dubai Hills flat on Saturday?",
+  "I want to sell my apartment in JBR"
+ ],
+ "source": {
+  "website": "https://www.propertyconcierge.ae",
+  "pages": [
+   "https://www.propertyconcierge.ae/"
+  ],
+  "retrieved": "2026-12-06"
+ },
+ "demo_note": "Listings, prices and office details are copied from your public website on 6 December 2026 (a sample of your live listings). The viewing calendar is a sample, not your real diary."
+}

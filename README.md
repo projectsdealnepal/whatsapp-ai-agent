@@ -1,3 +1,9 @@
+---
+title: WhatsApp AI agent demo
+sdk: docker
+app_port: 7860
+---
+
 # WhatsApp AI sales & support agent
 
 Leads who message a business on WhatsApp often wait hours for a reply, and by then many have gone elsewhere. This agent replies in seconds, day or night:
@@ -72,6 +78,21 @@ python scripts/chat.py             # chat with the agent in your terminal
 python scripts/chat.py --record runs/my_test.json   # also save Claude's turns, to replay later
 ENABLE_SIMULATOR=1 python -m wa_agent               # or use the phone simulator + dashboard
 ```
+
+## Try pages for prospects (one per business)
+
+Every profile in `businesses/` (clinics with real treatment menus and prices, or letting agencies) gets a public
+page at `/try/<name>` when `ENABLE_TRY=1`. The visitor chats on a WhatsApp-style phone as a customer would and
+sees, next to it, what the AI saved, what it booked and every step it took. They can take over the chat as staff.
+
+![Try page](docs/try-page.png)
+
+- Each visitor has a private chat; message limits per chat, per connection and per day cap the API cost.
+- Staff pages are locked on a public demo until `DASHBOARD_PASSWORD` is set. Switch businesses in the dashboard
+  or open `/?b=<name>`.
+- Hosting on Hugging Face Spaces or Render: [docs/HOSTING.md](docs/HOSTING.md).
+- Real WhatsApp testing on Meta's test number, with each tester's phone routed to their own business:
+  [docs/WHATSAPP_TEST_SETUP.md](docs/WHATSAPP_TEST_SETUP.md).
 
 ## Connect a real WhatsApp number
 

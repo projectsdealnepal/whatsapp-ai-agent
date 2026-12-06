@@ -97,10 +97,12 @@ const wa = s => esc(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>");
 const time = iso => iso ? new Date(iso).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "";
 const FIELDS = [["name","Name"],["bedrooms","Bedrooms"],["max_rent","Budget"],["area","Area"],["move_in","Move-in"],["occupants","Who"],["employment","Work"],["pets","Pets"],["interested_in","Likes"]];
 const REQUIRED = ["name","bedrooms","max_rent","area","move_in"];
-const ICONS = {"tool:search_listings":"🏠","tool:search_faq":"📖","tool:save_lead":"📝","tool:check_availability":"📅","tool:book_viewing":"✅","tool:handoff_to_human":"🙋","tool:flag_for_team":"❓","handoff":"🙋","takeover":"👤","release":"🤖","crm":"🔗","crm_error":"⚠️","agent_error":"⚠️","waiting_for_staff":"💬"};
+const ICONS = {"tool:search_listings":"🏠","tool:search_faq":"📖","tool:save_lead":"📝","tool:check_availability":"📅","tool:book_viewing":"✅","tool:book_appointment":"✅","tool:search_services":"🔎","tool:handoff_to_human":"🙋","tool:flag_for_team":"❓","handoff":"🙋","takeover":"👤","release":"🤖","crm":"🔗","crm_error":"⚠️","agent_error":"⚠️","waiting_for_staff":"💬"};
 let current = null, lastSig = "";
+const B = new URLSearchParams(location.search).get("b");
 
 async function api(path, opts) {
+  if (B) path += (path.includes("?") ? "&" : "?") + "b=" + encodeURIComponent(B);
   const r = await fetch(path, {headers: {"Content-Type": "application/json"}, ...opts});
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
   return r.json();
@@ -110,7 +112,9 @@ function describe(e) {
   const d = e.detail || {}, a = d.args || {}, r = d.result || {};
   switch (e.kind) {
     case "tool:search_listings": return `Searched listings${a.area ? " in " + a.area : ""}: ${r.count ?? 0} found`;
+    case "tool:search_services": return `Looked up ${a.query ? "“" + a.query + "”" : "the menu"}: ${r.count ?? 0} found`;
     case "tool:search_faq": return `Checked FAQ: “${a.question}”`;
+    case "tool:book_appointment": return r.booked ? `Booked: ${r.what} – ${r.when}` : `Booking refused: ${r.error}`;
     case "tool:save_lead": return `Saved lead: ${Object.keys(a).join(", ")}`;
     case "tool:check_availability": return `Checked viewing slots${a.date ? " for " + a.date : ""}`;
     case "tool:book_viewing": return r.booked ? `Booked viewing: ${r.when}` : `Booking refused: ${r.error}`;
@@ -215,7 +219,10 @@ function renderSide(d) {
 async function refresh() { try { await loadList(); await loadThread(); } catch (e) { console.error(e); } }
 
 api("/api/status").then(s => {
-  $("#biz").textContent = s.business;
+  $("#biz").innerHTML = s.businesses && s.businesses.length
+    ? `<select id="bsel" style="font:inherit;border:1px solid var(--line);border-radius:8px;padding:3px 6px"><option value="">Main business</option>${s.businesses.map(x => `<option ${x === B ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`
+    : esc(s.business);
+  if ($("#bsel")) $("#bsel").onchange = e => { location.search = e.target.value ? "?b=" + e.target.value : ""; };
   $("#chips").innerHTML = `<span class="chip">WhatsApp: <b>${esc(s.whatsapp)}</b></span><span class="chip">CRM: <b>${esc(s.crm)}</b></span><span class="chip">Model: <b>${esc(s.model)}</b></span>`;
 });
 refresh();

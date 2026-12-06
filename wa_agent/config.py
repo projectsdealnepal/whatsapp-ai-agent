@@ -53,6 +53,14 @@ class Settings:
     db_path: str = str(ROOT / "data" / "agent.db")
     business_file: str = str(ROOT / "data" / "business.json")
 
+    # Other businesses (one JSON file each) for /try pages and number routing
+    businesses_dir: str = str(ROOT / "businesses")
+    # Public try-it pages: on/off and limits that protect the API key
+    enable_try: bool = False
+    try_msgs_per_visitor: int = 25
+    try_msgs_per_ip_day: int = 80
+    try_msgs_per_day: int = 800
+
     # Fixed clock for demos and tests, e.g. 2026-12-05T10:00
     fixed_now: str = ""
 
@@ -114,4 +122,9 @@ def load_settings(env_file: Path | None = None) -> Settings:
         business_file=e("BUSINESS_FILE", str(ROOT / "data" / "business.json")),
         fixed_now=e("FIXED_NOW", ""),
         enable_simulator=e("ENABLE_SIMULATOR", "").lower() in ("1", "true", "yes"),
+        businesses_dir=e("BUSINESSES_DIR", str(ROOT / "businesses")),
+        enable_try=e("ENABLE_TRY", "").lower() in ("1", "true", "yes"),
+        try_msgs_per_visitor=int(e("TRY_MSGS_PER_VISITOR", "25")),
+        try_msgs_per_ip_day=int(e("TRY_MSGS_PER_IP_DAY", "80")),
+        try_msgs_per_day=int(e("TRY_MSGS_PER_DAY", "800")),
     )

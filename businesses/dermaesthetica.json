@@ -1,0 +1,399 @@
+{
+  "name": "Dermaesthetica by Dr Saba Raja",
+  "kind": "services",
+  "description": "A doctor-led aesthetics and skin clinic founded by Dr Saba Raja, with clinics in Norwich and Reading.",
+  "timezone": "Europe/London",
+  "currency": "£",
+  "locations": [
+    "Norwich (24 Ipswich Road, NR2 2LZ)",
+    "Reading (Suite 5 & 6, 51 Castle St, RG1 7SN)"
+  ],
+  "booking": {
+    "noun": "consultation",
+    "item_noun": "treatment",
+    "customer_noun": "new patients"
+  },
+  "booking_hours": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "start": "09:00",
+    "end": "18:00",
+    "slot_minutes": 30,
+    "booking_window_days": 14
+  },
+  "office_hours_text": "the clinic team replies during opening hours",
+  "lead_fields": [
+    {
+      "name": "interest",
+      "description": "Treatment or concern",
+      "required": true
+    },
+    {
+      "name": "location",
+      "description": "Norwich or Reading",
+      "required": true
+    },
+    {
+      "name": "timescale",
+      "description": "When they'd like treatment"
+    }
+  ],
+  "handoff_topics": [
+    "complications or concerns after a treatment",
+    "complaints",
+    "medical history, pregnancy or medication questions",
+    "anyone who asks for a person"
+  ],
+  "assistant_rules": [
+    "Never give medical advice, diagnose, or say whether a treatment is suitable or safe for someone. Suitability is decided by the clinician at a consultation.",
+    "Prices marked 'from' are starting prices; the final price is confirmed at consultation.",
+    "If someone describes severe pain, swelling, bleeding, an allergic reaction, or trouble breathing or swallowing, use handoff_to_human straight away and tell them to call the clinic now, or 999 / NHS 111 if it is urgent.",
+    "Prices differ between Norwich and Reading for some treatments. Always say which clinic a price is for, and ask which clinic they prefer.",
+    "Consultations: £50 non-refundable booking fee, redeemable against treatment. The website mentions both 4 and 6 weeks for redeeming it; if asked, say the team will confirm and use flag_for_team.",
+    "A consultation with the in-depth skin scanner is £85 and is not redeemable against treatment.",
+    "Cancellations need 48 hours' notice. A treatment deposit is non-refundable if the patient decides not to go ahead."
+  ],
+  "services": [
+    {
+      "id": "consult",
+      "name": "Consultation (booking fee, redeemable against treatment)",
+      "category": "Consultations",
+      "price": "£50",
+      "price_from": 50
+    },
+    {
+      "id": "consult-scan",
+      "name": "Consultation with in-depth skin scanner",
+      "category": "Consultations",
+      "price": "£85",
+      "price_from": 85
+    },
+    {
+      "id": "botox-1",
+      "name": "Anti-wrinkle (Botox), 1 area – lasts about 3 months",
+      "category": "Anti-wrinkle",
+      "price": "£220",
+      "price_from": 220,
+      "aliases": [
+        "botox",
+        "wrinkles",
+        "forehead",
+        "frown"
+      ]
+    },
+    {
+      "id": "botox-2",
+      "name": "Anti-wrinkle (Botox), 2 areas",
+      "category": "Anti-wrinkle",
+      "price": "£280",
+      "price_from": 280,
+      "aliases": [
+        "botox"
+      ]
+    },
+    {
+      "id": "botox-3",
+      "name": "Anti-wrinkle (Botox), 3 areas",
+      "category": "Anti-wrinkle",
+      "price": "£340",
+      "price_from": 340,
+      "aliases": [
+        "botox"
+      ]
+    },
+    {
+      "id": "relfydess-1",
+      "name": "Anti-wrinkle (Relfydess), 1 area – lasts about 5 months",
+      "category": "Anti-wrinkle",
+      "price": "£280",
+      "price_from": 280
+    },
+    {
+      "id": "relfydess-2",
+      "name": "Anti-wrinkle (Relfydess), 2 areas",
+      "category": "Anti-wrinkle",
+      "price": "£340",
+      "price_from": 340
+    },
+    {
+      "id": "relfydess-3",
+      "name": "Anti-wrinkle (Relfydess), 3 areas",
+      "category": "Anti-wrinkle",
+      "price": "£400",
+      "price_from": 400
+    },
+    {
+      "id": "hyperhidrosis",
+      "name": "Hyperhidrosis (excessive sweating)",
+      "category": "Injectables",
+      "price": "£450",
+      "price_from": 450,
+      "aliases": [
+        "sweating"
+      ]
+    },
+    {
+      "id": "jaw",
+      "name": "Jaw slimming / teeth grinding",
+      "category": "Injectables",
+      "price": "£450",
+      "price_from": 450,
+      "aliases": [
+        "masseter",
+        "bruxism"
+      ]
+    },
+    {
+      "id": "lipflip",
+      "name": "Lip flip",
+      "category": "Injectables",
+      "price": "£280",
+      "price_from": 280
+    },
+    {
+      "id": "nefertiti",
+      "name": "Nefertiti non-surgical neck and jowl lift",
+      "category": "Injectables",
+      "price": "£450",
+      "price_from": 450
+    },
+    {
+      "id": "lips",
+      "name": "Lip filler",
+      "category": "Fillers",
+      "price": "£350",
+      "price_from": 350,
+      "aliases": [
+        "lips"
+      ]
+    },
+    {
+      "id": "dissolve",
+      "name": "Filler dissolving (1 session)",
+      "category": "Fillers",
+      "price": "£350",
+      "price_from": 350
+    },
+    {
+      "id": "tear",
+      "name": "Tear trough filler (1 ml)",
+      "category": "Fillers",
+      "price": "£420",
+      "price_from": 420,
+      "aliases": [
+        "under eye",
+        "dark circles"
+      ]
+    },
+    {
+      "id": "rhino",
+      "name": "Non-surgical rhinoplasty",
+      "category": "Fillers",
+      "price": "£450 in Norwich, £549 in Reading",
+      "price_from": 450,
+      "aliases": [
+        "nose filler"
+      ]
+    },
+    {
+      "id": "filler-reading",
+      "name": "Dermal filler by volume (Reading)",
+      "category": "Fillers",
+      "price": "1 ml £395, 2 ml £749, 3 ml £1,049, 6 ml £1,995",
+      "price_from": 395,
+      "aliases": [
+        "cheek filler",
+        "chin filler",
+        "jawline filler"
+      ]
+    },
+    {
+      "id": "radiesse",
+      "name": "Radiesse (1 syringe)",
+      "category": "Biostimulators",
+      "price": "£450",
+      "price_from": 450
+    },
+    {
+      "id": "sculptra",
+      "name": "Sculptra",
+      "category": "Biostimulators",
+      "price": "£450 for 1 vial, £1,600 for 4 vials",
+      "price_from": 450
+    },
+    {
+      "id": "boosters",
+      "name": "Skin boosters (2 ml)",
+      "category": "Skin",
+      "price": "£395",
+      "price_from": 395
+    },
+    {
+      "id": "profhilo",
+      "name": "Profhilo",
+      "category": "Skin",
+      "price": "£350 for 1 session; 2 sessions £550 in Norwich, £650 in Reading",
+      "price_from": 350
+    },
+    {
+      "id": "skinvive",
+      "name": "Skinvive",
+      "category": "Skin",
+      "price": "£550 in Norwich, £600 in Reading",
+      "price_from": 550
+    },
+    {
+      "id": "pn",
+      "name": "Polynucleotides (face or hair)",
+      "category": "Skin",
+      "price": "Norwich: £350, 3 for £850. Reading: £395, 3 for £950",
+      "price_from": 350
+    },
+    {
+      "id": "prp",
+      "name": "PRP (face or hair)",
+      "category": "Skin",
+      "price": "Norwich: £350, 3 for £850. Reading: £450, 3 for £950",
+      "price_from": 350,
+      "description": "Uses components from your own blood to support scalp health and hair growth (hair) or skin quality.",
+      "aliases": [
+        "vampire facial",
+        "hair loss"
+      ]
+    },
+    {
+      "id": "exosomes",
+      "name": "Exosomes (hair or skin)",
+      "category": "Skin",
+      "price": "£450 per session; 5 for the price of 4",
+      "price_from": 450
+    },
+    {
+      "id": "peel",
+      "name": "Chemical peel",
+      "category": "Skin",
+      "price": "£125 per session, £350 for 3",
+      "price_from": 125
+    },
+    {
+      "id": "dermamelan",
+      "name": "Dermamelan peel",
+      "category": "Skin",
+      "price": "£1,200 in Norwich, £1,350 in Reading",
+      "price_from": 1200,
+      "aliases": [
+        "pigmentation",
+        "melasma"
+      ]
+    },
+    {
+      "id": "microneedling",
+      "name": "Microneedling (simple skin pen)",
+      "category": "Skin",
+      "price": "£250 in Norwich, £300 in Reading",
+      "price_from": 250
+    },
+    {
+      "id": "rf-faceneck",
+      "name": "RF microneedling, full face and neck",
+      "category": "Skin",
+      "price": "£700 per session, £1,800 for 3",
+      "price_from": 700,
+      "description": "Helps boost collagen and improve skin texture."
+    },
+    {
+      "id": "rf-face",
+      "name": "RF microneedling, full face OR neck",
+      "category": "Skin",
+      "price": "Norwich: £500, 3 for £1,350. Reading: £600, 3 for £1,600",
+      "price_from": 500
+    },
+    {
+      "id": "bbl-moxi",
+      "name": "BBL + Moxi, full face and neck",
+      "category": "Laser",
+      "price": "£1,000; course of 3 £2,400",
+      "price_from": 1000
+    },
+    {
+      "id": "bbl-acne",
+      "name": "BBL Forever Clear acne treatment, full face",
+      "category": "Laser",
+      "price": "£300; 3 for £700; 6 for £1,500",
+      "price_from": 300,
+      "aliases": [
+        "acne"
+      ]
+    },
+    {
+      "id": "co2",
+      "name": "CO2 laser, full face (Norwich only)",
+      "category": "Laser",
+      "price": "£1,500",
+      "price_from": 1500
+    },
+    {
+      "id": "madonna",
+      "name": "'Madonna' eye rejuvenation (Norwich only)",
+      "category": "Laser",
+      "price": "£750",
+      "price_from": 750
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald laser (Reading only)",
+      "category": "Body",
+      "price": "£225 per session, block of 10 £1,800",
+      "price_from": 225,
+      "aliases": [
+        "fat loss"
+      ]
+    },
+    {
+      "id": "body-balancer",
+      "name": "Body Ballancer lymphatic massage (Reading only)",
+      "category": "Body",
+      "price": "£65 per session, block of 10 £450",
+      "price_from": 65
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where are your clinics?",
+      "a": "Norwich: 24 Ipswich Road, NR2 2LZ. Reading: Suite 5 & 6, 51 Castle St, RG1 7SN."
+    },
+    {
+      "q": "What is your cancellation policy?",
+      "a": "Cancellations need 48 hours' notice. A treatment deposit is non-refundable if you decide not to go ahead."
+    },
+    {
+      "q": "Do you offer a skin assessment?",
+      "a": "Yes, a personalised skin assessment can be booked online."
+    },
+    {
+      "q": "Is there a membership?",
+      "a": "There is a membership club; the team can share the details."
+    }
+  ],
+  "examples": [
+    "How much is Botox for my forehead?",
+    "Is lip filler cheaper in Norwich or Reading?",
+    "I'd like a consultation in Reading next week",
+    "Can I cancel my appointment tomorrow?",
+    "Is Profhilo safe if I'm breastfeeding?"
+  ],
+  "source": {
+    "website": "https://www.dermaesthetica.co.uk",
+    "pages": [
+      "https://dermaesthetica.co.uk/prices/"
+    ],
+    "retrieved": "2026-12-06"
+  },
+  "demo_note": "Treatments and prices are copied from your public website on 6 December 2026. The appointment calendar is a sample, not your real diary."
+}

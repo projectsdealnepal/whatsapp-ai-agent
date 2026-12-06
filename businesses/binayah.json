@@ -1,0 +1,293 @@
+{
+ "name": "Binayah Properties",
+ "kind": "lettings",
+ "description": "A RERA-registered Dubai real estate agency (since 2007) for rentals, sales, off-plan and property management, and an Emaar authorised partner.",
+ "timezone": "Asia/Dubai",
+ "currency": "AED ",
+ "rent_period": "year",
+ "booking": {
+  "noun": "viewing",
+  "item_noun": "property",
+  "customer_noun": "renters and buyers"
+ },
+ "viewing_hours": {
+  "days": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat"
+  ],
+  "start": "09:00",
+  "end": "19:00",
+  "slot_minutes": 30,
+  "booking_window_days": 10
+ },
+ "office_hours_text": "office hours Mon–Sat 9am–7pm",
+ "lead_fields": [
+  {
+   "name": "deal",
+   "description": "Renting or buying",
+   "required": true
+  },
+  {
+   "name": "bedrooms",
+   "type": "integer",
+   "description": "Bedrooms wanted (0 for studio)",
+   "required": true
+  },
+  {
+   "name": "budget",
+   "type": "number",
+   "description": "Budget in AED (yearly rent, or purchase price)",
+   "required": true
+  },
+  {
+   "name": "area",
+   "description": "Preferred community or area",
+   "required": true
+  },
+  {
+   "name": "timeline",
+   "description": "Move-in or purchase date"
+  },
+  {
+   "name": "purpose",
+   "description": "To live in or as an investment"
+  },
+  {
+   "name": "finance",
+   "description": "Cash or mortgage (buyers)"
+  }
+ ],
+ "handoff_topics": [
+  "landlords wanting to list or have their property managed",
+  "complaints or issues with an existing tenancy",
+  "legal disputes, RERA or Ejari problems",
+  "anyone who asks for a person"
+ ],
+ "assistant_rules": [
+  "Rents are per year, in AED. Say 'per year' with every rent.",
+  "Never say a price is negotiable, and never quote fees, commission, cheque terms or service charges that are not in your tools. If asked, use flag_for_team.",
+  "Listings change daily. The listings in your tools are a sample from the website; say the team can share more that match.",
+  "Do not give legal, visa, mortgage or investment-return advice. Offer a call with an advisor instead.",
+  "Off-plan prices are 'from' prices; payment plans are confirmed by an advisor. Offer a call or viewing at the sales centre via book_viewing with the project's id."
+ ],
+ "faq": [
+  {
+   "q": "Where is your office?",
+   "a": "Mezzanine Floor, Liberty Building, Al Quoz 3, Sheikh Zayed Road, Dubai. Phone/WhatsApp +971 55 509 9157. Open Mon–Sat 9am–7pm."
+  },
+  {
+   "q": "Are you RERA registered?",
+   "a": "Yes, RERA registration number 1162. We're also an Emaar authorised partner."
+  },
+  {
+   "q": "Do you do property management?",
+   "a": "Yes, we manage properties for landlords. An advisor will explain the options."
+  },
+  {
+   "q": "Do you sell off-plan outside Dubai?",
+   "a": "Yes, off-plan projects also in Abu Dhabi, Sharjah, Ras Al Khaimah, Ajman, Umm Al Quwain and Fujairah."
+  }
+ ],
+ "listings": [
+  {
+   "id": "BN-R1",
+   "title": "Community Living | Open View | Bright – 2-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Motor City",
+   "bedrooms": 2,
+   "bathrooms": 2,
+   "rent": 115000,
+   "link": "https://www.binayah.com/apartment/rent/motor-city/dubai/community-living-open-view-bright/"
+  },
+  {
+   "id": "BN-R2",
+   "title": "Chiller Free | Furnished | Palm View – 1-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Dubai Marina",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "rent": 110000,
+   "link": "https://www.binayah.com/apartment/rent/dubai-marina/dubai/chiller-free-furnished-palm-view/",
+   "furnished": true
+  },
+  {
+   "id": "BN-R3",
+   "title": "Spacious | Well Maintained | Open View – 3-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "The Views",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "rent": 150000,
+   "link": "https://www.binayah.com/apartment/rent/the-views/dubai/spacious-well-maintained-open-view/"
+  },
+  {
+   "id": "BN-R4",
+   "title": "Prime Location | Brand New | Single Row – 3-bed villa",
+   "deal": "rent",
+   "type": "Villa",
+   "area": "The Valley",
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "size_sqft": 1483,
+   "rent": 140000,
+   "link": "https://www.binayah.com/villa/rent/the-valley/dubai/prime-location-brand-new-single-row/"
+  },
+  {
+   "id": "BN-R5",
+   "title": "Corner Unit | Fully Furnished | Immediate Move In – 4-bed villa",
+   "deal": "rent",
+   "type": "Villa",
+   "area": "The Valley",
+   "bedrooms": 4,
+   "bathrooms": 4,
+   "size_sqft": 2803,
+   "rent": 200000,
+   "link": "https://www.binayah.com/villa/rent/the-valley-dubai/dubai/corner-unit-fully-furnished-immediate-move-in/",
+   "furnished": true
+  },
+  {
+   "id": "BN-R6",
+   "title": "Fully Furnished | Spacious – 1-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Jumeirah Village Circle (JVC)",
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "rent": 80000,
+   "link": "https://www.binayah.com/apartment/rent/jumeirah-village-circle/dubai/fully-furnished-well-mentained-spacious/",
+   "furnished": true
+  },
+  {
+   "id": "BN-R7",
+   "title": "Well-Managed | Spacious Studio | Available Soon",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Jumeirah Village Triangle (JVT)",
+   "bedrooms": 0,
+   "bathrooms": 1,
+   "rent": 38000,
+   "link": "https://www.binayah.com/apartment/rent/jumeirah-village-triangle/dubai/well-managed-spacious-studio-available-soon/"
+  },
+  {
+   "id": "BN-R8",
+   "title": "Fully Furnished | Open View | Higher Floor – 1-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "The Views",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "rent": 95000,
+   "link": "https://www.binayah.com/apartment/rent/the-views/dubai/fully-furnished-open-view-higher-floor/",
+   "furnished": true
+  },
+  {
+   "id": "BN-R9",
+   "title": "Fully Furnished | Lake View – 1-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Jumeirah Lake Towers (JLT)",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "rent": 78000,
+   "link": "https://www.binayah.com/apartment/rent/jumeirah-lake-towers/dubai/fully-furnished-well-maintained-lake-view/",
+   "furnished": true
+  },
+  {
+   "id": "BN-R10",
+   "title": "Sea View | Prime Location | Vacant Soon – 1-bed apartment",
+   "deal": "rent",
+   "type": "Apartment",
+   "area": "Mohammed Bin Rashid City",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "rent": 100000,
+   "link": "https://www.binayah.com/apartment/rent/mohammed-bin-rashid-city/dubai/sea-view-prime-location-vacant-soon/"
+  },
+  {
+   "id": "BN-S1",
+   "title": "4BR Duplex | Panoramic View | Pool | Payment Plan",
+   "deal": "sale",
+   "type": "Apartment",
+   "area": "Dubai Harbour",
+   "bedrooms": 4,
+   "bathrooms": 5,
+   "price": 75000000,
+   "link": "https://www.binayah.com/apartment/sale/dubai-harbour/dubai/4br-duplex-panoramic-view-pool-payment-plan/"
+  },
+  {
+   "id": "BN-S2",
+   "title": "Duplex | Waterfront Living | Premium Finishes – 1-bed",
+   "deal": "sale",
+   "type": "Apartment",
+   "area": "Deira",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "price": 3029000,
+   "link": "https://www.binayah.com/apartment/sale/deira/dubai/duplex-waterfront-living-premium-finishes/"
+  },
+  {
+   "id": "BN-S3",
+   "title": "High ROI | Spacious | Multiple Units – 2-bed",
+   "deal": "sale",
+   "type": "Apartment",
+   "area": "Dubai Silicon Oasis",
+   "bedrooms": 2,
+   "bathrooms": 2,
+   "price": 940000,
+   "link": "https://www.binayah.com/apartment/sale/dubai-silicon-oasis/dubai/high-roi-spacious-multiple-units/"
+  },
+  {
+   "id": "BN-O1",
+   "title": "Lyra at Ghaf Woods (off-plan)",
+   "deal": "sale",
+   "type": "Off-plan",
+   "area": "Ghaf Woods",
+   "bedrooms": null,
+   "price": 1190000,
+   "price_note": "from"
+  },
+  {
+   "id": "BN-O2",
+   "title": "Montura at Grand Polo Club & Resort (off-plan)",
+   "deal": "sale",
+   "type": "Off-plan",
+   "area": "Grand Polo Club & Resort",
+   "bedrooms": null,
+   "price": 8400888,
+   "price_note": "from"
+  },
+  {
+   "id": "BN-O3",
+   "title": "Grand Polo Club & Resort by Emaar (off-plan)",
+   "deal": "sale",
+   "type": "Off-plan",
+   "area": "Grand Polo Club & Resort",
+   "bedrooms": null,
+   "price": 11232888,
+   "price_note": "from"
+  }
+ ],
+ "examples": [
+  "Studio in JVT under 40k?",
+  "Furnished 1-bed in the Marina, what do you have?",
+  "Show me villas in The Valley",
+  "Tell me about Lyra at Ghaf Woods",
+  "Can I view the Motor City apartment tomorrow at 5?"
+ ],
+ "source": {
+  "website": "https://www.binayah.com",
+  "pages": [
+   "https://www.binayah.com/",
+   "https://www.binayah.com/dubai-properties-for-rent/"
+  ],
+  "retrieved": "2026-12-06"
+ },
+ "demo_note": "Listings, prices and office details are copied from your public website on 6 December 2026 (a sample of your live listings). The viewing calendar is a sample, not your real diary."
+}

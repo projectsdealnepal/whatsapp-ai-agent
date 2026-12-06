@@ -24,11 +24,12 @@ class ServiceWindowClosed(Exception):
 
 
 class Service:
-    def __init__(self, settings: Settings, client=None, sender: Sender | None = None, crm: CRM | None = None):
+    def __init__(self, settings: Settings, client=None, sender: Sender | None = None, crm: CRM | None = None,
+                 business: Business | None = None, db_path: str | None = None):
         self.settings = settings
-        self.business = Business.load(settings.business_file)
-        self.store = Store(settings.db_path, clock=settings.now)
-        self.scheduler = Scheduler(self.business.data.get("viewing_hours", {}), self.store.booked_starts, settings.now)
+        self.business = business or Business.load(settings.business_file)
+        self.store = Store(db_path or settings.db_path, clock=settings.now)
+        self.scheduler = Scheduler(self.business.hours, self.store.booked_starts, settings.now)
         self.crm = crm or make_crm(settings.hubspot_token)
         self.tools = ToolBox(self.business, self.store, self.scheduler, self.crm)
         self.client = client if client is not None else make_client(settings)

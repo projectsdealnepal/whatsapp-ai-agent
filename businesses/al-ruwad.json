@@ -1,0 +1,226 @@
+{
+ "name": "Al Ruwad Real Estate",
+ "kind": "lettings",
+ "description": "A Dubai real estate company for off-plan, ready and resale homes, land plots and property advisory.",
+ "timezone": "Asia/Dubai",
+ "currency": "AED ",
+ "rent_period": "year",
+ "booking": {
+  "noun": "advisor meeting",
+  "item_noun": "project",
+  "customer_noun": "buyers and investors"
+ },
+ "viewing_hours": {
+  "days": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat"
+  ],
+  "start": "09:00",
+  "end": "18:00",
+  "slot_minutes": 30,
+  "booking_window_days": 10
+ },
+ "office_hours_text": "the team replies during office hours",
+ "lead_fields": [
+  {
+   "name": "bedrooms",
+   "type": "integer",
+   "description": "Bedrooms wanted (0 for studio)",
+   "required": true
+  },
+  {
+   "name": "budget",
+   "type": "number",
+   "description": "Purchase budget in AED",
+   "required": true
+  },
+  {
+   "name": "area",
+   "description": "Preferred community or area",
+   "required": true
+  },
+  {
+   "name": "purpose",
+   "description": "To live in or as an investment",
+   "required": true
+  },
+  {
+   "name": "finance",
+   "description": "Cash or mortgage"
+  },
+  {
+   "name": "timeline",
+   "description": "When they want to buy"
+  },
+  {
+   "name": "handover",
+   "description": "Ready now or off-plan is fine"
+  }
+ ],
+ "handoff_topics": [
+  "owners wanting to sell or resell",
+  "complaints",
+  "legal, visa or Golden Visa questions",
+  "anyone who asks for a person"
+ ],
+ "assistant_rules": [
+  "Never say a price is negotiable, and never quote fees, commission, cheque terms or service charges that are not in your tools. If asked, use flag_for_team.",
+  "Listings change daily. The listings in your tools are a sample from the website; say the team can share more that match.",
+  "Do not give legal, visa, mortgage or investment-return advice. Offer a call with an advisor instead.",
+  "These are sale and off-plan projects. Prices are 'from' prices for the smallest unit; exact unit prices and payment plans come from the advisor.",
+  "Offer a meeting with a property advisor (in the office, on a call, or at the project's sales centre) via book_viewing with the project's id."
+ ],
+ "faq": [
+  {
+   "q": "Where is your office?",
+   "a": "Office 414, Oud Metha Offices, Dubai. Phone +971 4 343 0111, email info@alruwad.ae."
+  },
+  {
+   "q": "Which areas do you cover?",
+   "a": "Including Palm Jebel Ali, Palm Jumeirah, Downtown Dubai, Nad Al Sheba, Motor City, DIP, Dubai South, Downtown Jebel Ali, Al Jaddaf, Dubai Creek Harbour, Dubai Islands, Dubai Marina, Dubai Hills Estate and Business Bay."
+  },
+  {
+   "q": "Do you sell plots?",
+   "a": "Yes, we sell land plots as well as ready, resale and off-plan homes."
+  }
+ ],
+ "listings": [
+  {
+   "id": "AR-1",
+   "title": "Samana Downtown One (off-plan apartments, 335–1,038 sq ft)",
+   "deal": "sale",
+   "type": "Off-plan apartments",
+   "area": "Downtown Jebel Ali",
+   "bedrooms_range": [
+    0,
+    2
+   ],
+   "price": 689000,
+   "price_note": "from"
+  },
+  {
+   "id": "AR-2",
+   "title": "Raw District by Imtiaz (off-plan apartments, 380–1,400 sq ft)",
+   "deal": "sale",
+   "type": "Off-plan apartments",
+   "area": "Downtown Jebel Ali",
+   "bedrooms_range": [
+    0,
+    2
+   ],
+   "price": 649000,
+   "price_note": "from"
+  },
+  {
+   "id": "AR-3",
+   "title": "Sakura Gardens by HRE (off-plan apartments, 459–2,914 sq ft)",
+   "deal": "sale",
+   "type": "Off-plan apartments",
+   "area": "Dubailand",
+   "bedrooms_range": [
+    0,
+    3
+   ],
+   "price": 860000,
+   "price_note": "from"
+  },
+  {
+   "id": "AR-4",
+   "title": "Binghatti Cullinan Apartments (off-plan, 371–2,113 sq ft)",
+   "deal": "sale",
+   "type": "Off-plan apartments",
+   "area": "Al Jaddaf",
+   "bedrooms_range": [
+    0,
+    3
+   ],
+   "price": 1409999,
+   "price_note": "from"
+  },
+  {
+   "id": "AR-5",
+   "title": "Maserati Island by SAMANA COLLECTA (off-plan, 414–4,445 sq ft)",
+   "deal": "sale",
+   "type": "Off-plan apartments",
+   "area": "The World Islands",
+   "bedrooms_range": [
+    0,
+    4
+   ],
+   "price": 1500000,
+   "price_note": "from"
+  },
+  {
+   "id": "AR-6",
+   "title": "Skyvue Stellar at Sobha Hartland 2 (1–4 bed, 626–3,111 sq ft)",
+   "deal": "sale",
+   "type": "Off-plan apartments",
+   "area": "Sobha Hartland",
+   "bedrooms_range": [
+    1,
+    4
+   ],
+   "price": 2381190,
+   "price_note": "from"
+  },
+  {
+   "id": "AR-7",
+   "title": "Greenz by Danube (3–5 bed townhouses, 2,350–3,300 sq ft)",
+   "deal": "sale",
+   "type": "Off-plan townhouses",
+   "area": "Al Rowaiyah First",
+   "bedrooms_range": [
+    3,
+    5
+   ],
+   "price": 3500000,
+   "price_note": "from"
+  },
+  {
+   "id": "AR-8",
+   "title": "HQ by Rove Offices (625–5,790 sq ft)",
+   "deal": "sale",
+   "type": "Off-plan offices",
+   "area": "Business Bay",
+   "bedrooms_range": [
+    0,
+    0
+   ],
+   "price": 3500000,
+   "price_note": "from"
+  },
+  {
+   "id": "AR-9",
+   "title": "Solaya at La Mer Residences (2–5 bed, 1,988–15,331 sq ft)",
+   "deal": "sale",
+   "type": "Apartments",
+   "area": "Jumeirah",
+   "bedrooms_range": [
+    2,
+    5
+   ],
+   "price": 14200000,
+   "link": "https://alruwad.ae/property/solaya-at-la-mer-residences-for-sale-in-jumeirah-dubai/",
+   "price_note": "from"
+  }
+ ],
+ "examples": [
+  "What off-plan do you have under 1 million?",
+  "I want a 3-bed townhouse as an investment",
+  "Tell me about Binghatti Cullinan",
+  "Can I meet an advisor on Thursday?",
+  "Can I get a Golden Visa with this?"
+ ],
+ "source": {
+  "website": "https://www.alruwad.ae",
+  "pages": [
+   "https://www.alruwad.ae/"
+  ],
+  "retrieved": "2026-12-06"
+ },
+ "demo_note": "Projects, prices and office details are copied from your public website on 6 December 2026. The meeting calendar is a sample, not your real diary."
+}

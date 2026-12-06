@@ -1,0 +1,157 @@
+{
+  "name": "Harbourside Lettings",
+  "description": "A lettings agency in Manchester renting flats and houses to professionals and families.",
+  "timezone": "Europe/London",
+  "currency": "£",
+  "viewing_hours": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "start": "10:00",
+    "end": "17:00",
+    "slot_minutes": 30,
+    "booking_window_days": 10
+  },
+  "qualification": {
+    "required": [
+      "name",
+      "bedrooms",
+      "max_rent",
+      "area",
+      "move_in"
+    ],
+    "nice_to_have": [
+      "occupants",
+      "employment",
+      "pets"
+    ]
+  },
+  "handoff_topics": [
+    "complaints or repairs for an existing tenancy",
+    "deposits, arrears or legal questions",
+    "anyone who asks for a person"
+  ],
+  "faq": [
+    {
+      "q": "Do you accept pets?",
+      "a": "Some landlords accept pets. Listings marked pet-friendly accept a cat or small dog with a £150 pet deposit added to the tenancy deposit."
+    },
+    {
+      "q": "What deposit do I pay?",
+      "a": "The deposit is 5 weeks' rent, protected in a government-approved scheme. A holding deposit of 1 week's rent reserves the property while we run references."
+    },
+    {
+      "q": "What do I need to apply?",
+      "a": "Photo ID, proof of address, and proof of income: 3 months of payslips or an employer letter. Income should be about 30 times the monthly rent per year, or you can use a guarantor."
+    },
+    {
+      "q": "Are bills included?",
+      "a": "Bills are not included unless the listing says so. Council tax, energy, water and broadband are paid by the tenant."
+    },
+    {
+      "q": "How long are tenancies?",
+      "a": "Most tenancies are 12 months, with a 6-month break clause on some properties."
+    },
+    {
+      "q": "What are your office hours?",
+      "a": "Our office is open Monday to Saturday, 9:00 to 17:30. This WhatsApp line answers 24/7 and a person follows up during office hours."
+    }
+  ],
+  "listings": [
+    {
+      "id": "HL-101",
+      "title": "Cotton Mill Lofts, 2-bed loft apartment",
+      "area": "Ancoats",
+      "bedrooms": 2,
+      "rent": 1350,
+      "available": "2027-01-15",
+      "pet_friendly": true,
+      "furnished": true,
+      "features": [
+        "exposed brick",
+        "lift",
+        "bike store",
+        "5 min walk to Piccadilly"
+      ]
+    },
+    {
+      "id": "HL-102",
+      "title": "Murrays' Yard, 2-bed apartment with balcony",
+      "area": "Ancoats",
+      "bedrooms": 2,
+      "rent": 1395,
+      "available": "2027-02-01",
+      "pet_friendly": false,
+      "furnished": false,
+      "features": [
+        "balcony",
+        "concierge",
+        "allocated parking (extra £90)"
+      ]
+    },
+    {
+      "id": "HL-103",
+      "title": "Jersey Street, 1-bed flat",
+      "area": "Ancoats",
+      "bedrooms": 1,
+      "rent": 1050,
+      "available": "2026-12-20",
+      "pet_friendly": false,
+      "furnished": true,
+      "features": [
+        "open-plan kitchen",
+        "gym in building"
+      ]
+    },
+    {
+      "id": "HL-201",
+      "title": "Burton Road, 3-bed terrace",
+      "area": "West Didsbury",
+      "bedrooms": 3,
+      "rent": 1750,
+      "available": "2027-01-10",
+      "pet_friendly": true,
+      "furnished": false,
+      "features": [
+        "garden",
+        "near Metrolink",
+        "good schools"
+      ]
+    },
+    {
+      "id": "HL-202",
+      "title": "Lapwing Lane, 2-bed flat",
+      "area": "West Didsbury",
+      "bedrooms": 2,
+      "rent": 1250,
+      "available": "2027-02-15",
+      "pet_friendly": true,
+      "furnished": false,
+      "features": [
+        "period building",
+        "off-street parking"
+      ]
+    },
+    {
+      "id": "HL-301",
+      "title": "Deansgate Square, 1-bed high-rise apartment",
+      "area": "City Centre",
+      "bedrooms": 1,
+      "rent": 1495,
+      "available": "2027-01-05",
+      "pet_friendly": false,
+      "furnished": true,
+      "features": [
+        "city views",
+        "residents' gym and pool",
+        "concierge"
+      ]
+    }
+  ],
+  "office_hours_text": "office hours Mon-Sat 9:00-17:30"
+}

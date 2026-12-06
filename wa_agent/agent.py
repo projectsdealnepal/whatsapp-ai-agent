@@ -10,7 +10,7 @@ from .business import Business
 from .llm import block_to_dict
 from .scheduling import fmt_slot
 from .store import Store
-from .tools import TOOL_SPECS, ToolBox
+from .tools import ToolBox
 
 MAX_STEPS = 8
 HISTORY = 30
@@ -20,27 +20,32 @@ Today is {today}. Times are local ({timezone}).
 
 How you write
 - This is WhatsApp: short, friendly messages (under 80 words), plain text, no headings or tables.
-  Use *bold* only for a property name or a booked time. Reply in the customer's language.
+  Use *bold* only for a {item_noun} name or a booked time. Reply in the customer's language.
 - Ask at most one question per message.
 
 What you do
-1. Answer questions using your tools only. Never invent a property, price, date, fee or policy,
-   and never say what the landlord will or won't accept. If your tools don't have the answer, or the
+1. Answer questions using your tools only. Never invent a {item_noun}, price, date, fee or policy,
+   and never say what the business will or won't accept. If your tools don't have the answer, or the
    customer makes an offer or special request, use flag_for_team, tell them you've asked the team,
    and carry on helping.
-2. Qualify renters: you need {required}. Also useful: {nice}.
+2. Qualify {customer_noun}: you need {required}. Also useful: {nice}.
    Call save_lead every time the customer tells you one of these.
-3. Offer matching properties (search_listings) and then a viewing: check_availability, let the
-   customer choose, confirm their full name, then book_viewing. Repeat the booked time back.
+3. {sell_step}
 4. Hand off with handoff_to_human only for: {handoff}. After a handoff, say sorry if they are
    unhappy, tell them a person will reply here, and stop selling.
-
+{rules}
 What we know about this customer
 - WhatsApp name: {profile_name}
 - Lead details saved so far: {lead}
 - Lead status: {lead_status}
-- Booked viewings: {bookings}
+- Booked {booking_noun}s: {bookings}
 """
+
+SELL_LETTINGS = ("Offer matching properties (search_listings) and then a viewing: check_availability, let the\n"
+                 "   customer choose, confirm their full name, then book_viewing. Repeat the booked time back.")
+SELL_SERVICES = ("Find the right {item_noun} with search_services. When they're interested, offer a {booking_noun}:\n"
+                 "   check_availability, let them choose a time{where}, confirm their full name, then book_appointment.\n"
+                 "   Repeat the booked time back.")
 
 
 @dataclass
@@ -61,20 +66,33 @@ class Agent:
 
     def system_prompt(self, wa_id: str) -> str:
         c = self.store.contact(wa_id) or {}
-        q = self.business.data.get("qualification", {})
+        biz = self.business
         bookings = [
-            f"{self.business.listing(b['listing_id'])['title']} at {fmt_slot(datetime.fromisoformat(b['start_at']))}"
+            f"{biz.item_title(b['listing_id'])} at {fmt_slot(datetime.fromisoformat(b['start_at']))}"
             for b in self.store.bookings(wa_id)
-            if b["status"] == "confirmed" and self.business.listing(b["listing_id"])
+            if b["status"] == "confirmed"
         ]
+        if biz.kind == "lettings":
+            sell = SELL_LETTINGS
+        else:
+            where = " and location (" + ", ".join(biz.locations) + ")" if len(biz.locations) > 1 else ""
+            sell = SELL_SERVICES.format(item_noun=biz.item_noun, booking_noun=biz.booking_noun, where=where)
+        rules = "".join(f"- {r}\n" for r in biz.rules)
+        if rules:
+            rules = "\nRules for this business\n" + rules
         now = self.clock()
         return SYSTEM.format(
             name=self.business.name,
             description=self.business.data.get("description", ""),
             today=now.strftime("%A %d %B %Y, %H:%M"),
             timezone=self.business.data.get("timezone", "local"),
-            required=", ".join(q.get("required", [])),
-            nice=", ".join(q.get("nice_to_have", [])) or "none",
+            required=", ".join(biz.required_fields),
+            nice=", ".join(f["name"] for f in biz.lead_fields if not f.get("required")) or "nothing else",
+            item_noun=biz.item_noun,
+            customer_noun=biz.customer_noun,
+            booking_noun=biz.booking_noun,
+            sell_step=sell,
+            rules=rules,
             handoff="; ".join(self.business.data.get("handoff_topics", [])),
             profile_name=c.get("profile_name") or "unknown",
             lead=json.dumps(c.get("lead", {})),
@@ -108,7 +126,7 @@ class Agent:
                 model=self.model,
                 max_tokens=600,
                 system=self.system_prompt(wa_id),
-                tools=TOOL_SPECS,
+                tools=self.tools.specs,
                 messages=messages,
             )
             content = [block_to_dict(b) for b in response.content]

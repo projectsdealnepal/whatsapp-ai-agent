@@ -1,0 +1,388 @@
+{
+  "name": "Infinity Dental Clinic",
+  "kind": "services",
+  "description": "A private dental practice in Leeds (Armley) with a second suite in Harrogate, focused on Straumann dental implants, Invisalign and cosmetic dentistry. Dental sedation is available for nervous patients.",
+  "timezone": "Europe/London",
+  "currency": "£",
+  "locations": [
+    "Leeds (97 Armley Ridge Road, LS12 3PE)",
+    "Harrogate (Greengate, 5 Cardale Park, HG3 1GY)"
+  ],
+  "booking": {
+    "noun": "consultation",
+    "item_noun": "treatment",
+    "customer_noun": "new patients"
+  },
+  "booking_hours": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "start": "09:00",
+    "end": "17:00",
+    "slot_minutes": 30,
+    "booking_window_days": 14
+  },
+  "office_hours_text": "the practice is open on weekdays",
+  "lead_fields": [
+    {
+      "name": "interest",
+      "description": "Treatment they're interested in",
+      "required": true
+    },
+    {
+      "name": "timescale",
+      "description": "When they'd like to start"
+    },
+    {
+      "name": "nervous",
+      "description": "Whether they are nervous about dental treatment"
+    },
+    {
+      "name": "finance_interest",
+      "description": "Whether they'd like to spread the cost"
+    }
+  ],
+  "handoff_topics": [
+    "dental pain, swelling, bleeding or any emergency",
+    "complaints or problems with previous treatment",
+    "medical history or medication questions",
+    "anyone who asks for a person"
+  ],
+  "assistant_rules": [
+    "Never give medical advice, diagnose, or say whether a treatment is suitable or safe for someone. Suitability is decided by the clinician at a consultation.",
+    "Prices marked 'from' are starting prices; the final price is confirmed at consultation.",
+    "If someone describes severe pain, swelling, bleeding, an allergic reaction, or trouble breathing or swallowing, use handoff_to_human straight away and tell them to call the clinic now, or 999 / NHS 111 if it is urgent.",
+    "New patients start with a consultation: a routine examination is £58, and an extensive consultation for implants, orthodontics or sedation is £58.",
+    "You can mention 0% payment plans for up to 60 months, but don't quote monthly amounts other than those in search_services.",
+    "Online booking is at https://onlineappointment.carestack.uk/?dn=infinitydentalclinic if they prefer to book themselves."
+  ],
+  "services": [
+    {
+      "id": "exam-new",
+      "name": "Routine examination (new patient)",
+      "category": "Consultations",
+      "price": "£58",
+      "price_from": 58
+    },
+    {
+      "id": "exam-existing",
+      "name": "Routine examination (existing patient)",
+      "category": "Consultations",
+      "price": "£49",
+      "price_from": 49
+    },
+    {
+      "id": "consult-extensive",
+      "name": "Extensive consultation (implants, orthodontics, sedation)",
+      "category": "Consultations",
+      "price": "£58",
+      "price_from": 58,
+      "aliases": [
+        "implant consultation",
+        "invisalign consultation"
+      ]
+    },
+    {
+      "id": "hygiene",
+      "name": "Scale and polish with stain removal",
+      "category": "Hygiene",
+      "price": "£64",
+      "price_from": 64,
+      "aliases": [
+        "clean",
+        "hygienist"
+      ]
+    },
+    {
+      "id": "gum",
+      "name": "Gum disease / advanced hygiene treatment",
+      "category": "Hygiene",
+      "price": "from £96",
+      "price_from": 96,
+      "aliases": [
+        "periodontal",
+        "gums"
+      ]
+    },
+    {
+      "id": "airflow",
+      "name": "Stain removal using Airflow",
+      "category": "Hygiene",
+      "price": "£96",
+      "price_from": 96
+    },
+    {
+      "id": "filling-amalgam",
+      "name": "Silver amalgam filling",
+      "category": "Restorative",
+      "price": "from £107",
+      "price_from": 107
+    },
+    {
+      "id": "filling-composite",
+      "name": "Tooth-coloured composite filling",
+      "category": "Restorative",
+      "price": "from £152",
+      "price_from": 152,
+      "aliases": [
+        "white filling"
+      ]
+    },
+    {
+      "id": "crown-metal",
+      "name": "Crown – metal",
+      "category": "Restorative",
+      "price": "from £510",
+      "price_from": 510
+    },
+    {
+      "id": "crown-pfm",
+      "name": "Crown – porcelain fused to metal",
+      "category": "Restorative",
+      "price": "from £592",
+      "price_from": 592
+    },
+    {
+      "id": "crown-emax",
+      "name": "Crown – EMAX aesthetic crown",
+      "category": "Restorative",
+      "price": "from £592",
+      "price_from": 592
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "category": "Restorative",
+      "price": "from £592 per unit",
+      "price_from": 592
+    },
+    {
+      "id": "root-canal",
+      "name": "Root canal treatment",
+      "category": "Restorative",
+      "price": "from £607",
+      "price_from": 607
+    },
+    {
+      "id": "implant",
+      "name": "Dental implant (Straumann, including abutment and crown)",
+      "category": "Implants",
+      "price": "from £2,875 or £67 per month",
+      "price_from": 2875,
+      "description": "Replaces a missing tooth; Straumann implant system.",
+      "aliases": [
+        "tooth implant",
+        "missing tooth"
+      ]
+    },
+    {
+      "id": "full-arch",
+      "name": "Full arch – same day teeth (implant retained or fully fixed)",
+      "category": "Implants",
+      "price": "from £8,000 or £167 per month",
+      "price_from": 8000,
+      "aliases": [
+        "all on 4",
+        "new teeth in a day",
+        "full mouth"
+      ]
+    },
+    {
+      "id": "bone-graft",
+      "name": "Bone grafting or augmentation",
+      "category": "Implants",
+      "price": "from £690",
+      "price_from": 690
+    },
+    {
+      "id": "gum-graft",
+      "name": "Gum graft / connective tissue",
+      "category": "Implants",
+      "price": "from £450",
+      "price_from": 450
+    },
+    {
+      "id": "white-braces",
+      "name": "White braces",
+      "category": "Orthodontics",
+      "price": "from £2,835 or from £86 per month",
+      "price_from": 2835,
+      "aliases": [
+        "braces",
+        "straighten teeth"
+      ]
+    },
+    {
+      "id": "invisalign",
+      "name": "Invisalign (including teeth whitening)",
+      "category": "Orthodontics",
+      "price": "£3,465 or from £76 per month",
+      "price_from": 3465,
+      "description": "Clear aligners to straighten teeth.",
+      "aliases": [
+        "clear aligners",
+        "straighten teeth"
+      ]
+    },
+    {
+      "id": "vivera",
+      "name": "Invisalign Vivera retainer",
+      "category": "Orthodontics",
+      "price": "£350",
+      "price_from": 350,
+      "aliases": [
+        "retainer"
+      ]
+    },
+    {
+      "id": "bonding",
+      "name": "Composite bonding with whitening",
+      "category": "Cosmetic",
+      "price": "from £2,740 or from £58 per month",
+      "price_from": 2740,
+      "aliases": [
+        "smile makeover",
+        "bonding"
+      ]
+    },
+    {
+      "id": "veneers",
+      "name": "Veneers",
+      "category": "Cosmetic",
+      "price": "from £748",
+      "price_from": 748
+    },
+    {
+      "id": "veneers-premium",
+      "name": "Ceramic premium veneers",
+      "category": "Cosmetic",
+      "price": "from £809",
+      "price_from": 809
+    },
+    {
+      "id": "whitening",
+      "name": "Teeth whitening (home whitening system)",
+      "category": "Cosmetic",
+      "price": "£395",
+      "price_from": 395,
+      "aliases": [
+        "whiten",
+        "bleaching"
+      ]
+    },
+    {
+      "id": "denture-acrylic",
+      "name": "Acrylic denture",
+      "category": "Dentures",
+      "price": "from £474",
+      "price_from": 474
+    },
+    {
+      "id": "denture-chrome",
+      "name": "Cobalt chrome (metal) denture",
+      "category": "Dentures",
+      "price": "from £1,347",
+      "price_from": 1347
+    },
+    {
+      "id": "denture-valplast",
+      "name": "Flexible Valplast denture",
+      "category": "Dentures",
+      "price": "from £967",
+      "price_from": 967
+    },
+    {
+      "id": "denture-implant",
+      "name": "Implant retained denture (including implants and attachments)",
+      "category": "Dentures",
+      "price": "from £8,000",
+      "price_from": 8000
+    },
+    {
+      "id": "extraction",
+      "name": "Conventional extraction",
+      "category": "Oral surgery",
+      "price": "from £162",
+      "price_from": 162,
+      "aliases": [
+        "tooth out",
+        "remove tooth"
+      ]
+    },
+    {
+      "id": "extraction-surgical",
+      "name": "Surgical extraction (including wisdom teeth)",
+      "category": "Oral surgery",
+      "price": "from £227",
+      "price_from": 227,
+      "aliases": [
+        "wisdom tooth"
+      ]
+    },
+    {
+      "id": "sedation",
+      "name": "IV sedation",
+      "category": "Sedation",
+      "price": "from £515",
+      "price_from": 515,
+      "description": "For anxious patients.",
+      "aliases": [
+        "nervous",
+        "anxious",
+        "scared"
+      ]
+    },
+    {
+      "id": "mouthguard",
+      "name": "Mouthguard",
+      "category": "Other",
+      "price": "from £197",
+      "price_from": 197
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you offer finance or payment plans?",
+      "a": "Yes: 0% interest-free payment plans over up to 60 months (5 years)."
+    },
+    {
+      "q": "Is there parking?",
+      "a": "The Leeds practice on Armley Ridge Road has on-site parking and is a few minutes from Leeds city centre."
+    },
+    {
+      "q": "What happens at a consultation?",
+      "a": "After your consultation you receive a dental report with your treatment options and costs."
+    },
+    {
+      "q": "I'm nervous about the dentist",
+      "a": "Dental sedation is available for anxious patients, and you can message the practice on WhatsApp if you'd rather not phone."
+    },
+    {
+      "q": "What implant system do you use?",
+      "a": "Straumann dental implants."
+    },
+    {
+      "q": "Do you have a Denplan plan?",
+      "a": "The practice offers Denplan; the team can explain the options."
+    }
+  ],
+  "examples": [
+    "Hi, how much is a dental implant?",
+    "I'm really nervous about dentists, can you help?",
+    "Can I spread the cost of Invisalign?",
+    "I've got really bad toothache and my face is swollen",
+    "Book me a consultation for next week please"
+  ],
+  "source": {
+    "website": "https://www.infinitydentalclinic.co.uk",
+    "pages": [
+      "https://infinitydentalclinic.co.uk/your-dental-clinic/fees-and-finance/"
+    ],
+    "retrieved": "2026-12-06"
+  },
+  "demo_note": "Treatments and prices are copied from your public website on 6 December 2026. The appointment calendar is a sample, not your real diary."
+}

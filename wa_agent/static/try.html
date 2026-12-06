@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the AI WhatsApp assistant</title>
+<style>
+  :root { --ink:#1d2320; --muted:#667781; --line:#e4e6e1; --panel:#fff; --bg:#f3f4f1; --green:#128c4a; --green-soft:#e3f4e9;
+          --blue:#2563c9; --blue-soft:#e5eefc; --red:#c8372d; --red-soft:#fbe7e5; --amber:#a46300; --amber-soft:#fdf1dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#0b1220; color:#fff; padding:18px 24px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0b1220; background:#ff9f1c; padding:3px 10px; border-radius:99px; }
+  header h1 { margin:10px 0 4px; font-size:24px; }
+  header p { margin:0; color:#cbd5e1; max-width:900px; font-size:14px; }
+  header a { color:#ffcf7a; }
+  main { display:grid; grid-template-columns: 420px 1fr; gap:24px; padding:24px; max-width:1240px; margin:0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding:12px; } }
+  /* phone */
+  .phone { background:#111; border-radius:40px; padding:10px; box-shadow:0 16px 40px rgba(0,0,0,.18); height:740px; max-height:85vh; }
+  .screen { height:100%; border-radius:31px; overflow:hidden; display:flex; flex-direction:column; background:#efeae2; }
+  .bar { background:#075e54; color:#fff; padding:14px; display:flex; align-items:center; gap:10px; }
+  .avatar { width:38px; height:38px; border-radius:50%; background:#25d366; display:grid; place-items:center; font-weight:700; }
+  .bar .t { font-weight:600; } .bar .s { font-size:12px; opacity:.8; }
+  .chat { flex:1; overflow-y:auto; padding:12px 10px; display:flex; flex-direction:column; gap:6px;
+          background-color:#efeae2; background-image:radial-gradient(#e2dccf 1px,transparent 1px); background-size:18px 18px; }
+  .m { max-width:84%; padding:6px 9px 4px; border-radius:8px; box-shadow:0 1px .5px rgba(0,0,0,.13); font-size:14.5px; word-wrap:break-word; }
+  .m .tx { white-space:pre-wrap; }
+  .m.me { align-self:flex-end; background:#d9fdd3; }
+  .m.them { align-self:flex-start; background:#fff; }
+  .m.staff { align-self:flex-start; background:#fff; border-left:3px solid var(--blue); }
+  .m .who { font-size:11px; font-weight:700; color:var(--blue); }
+  .m .tm { font-size:10.5px; color:var(--muted); text-align:right; }
+  .typing { align-self:flex-start; background:#fff; border-radius:8px; padding:8px 12px; color:var(--muted); font-size:13px; }
+  .hello { margin:auto; text-align:center; color:var(--muted); font-size:13px; background:#fff8; padding:12px; border-radius:10px; max-width:85%; }
+  .input { display:flex; gap:6px; padding:8px; background:#f0f2f5; }
+  .input input { flex:1; border:0; border-radius:20px; padding:11px 14px; font:inherit; outline:none; }
+  .input button { width:44px; height:44px; border-radius:50%; border:0; background:#00a884; color:#fff; font-size:18px; cursor:pointer; }
+  .input button:disabled { background:#9bb; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:99px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  .chip:hover { border-color:var(--green); }
+  .under { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:13px; color:var(--muted); }
+  .link { background:none; border:0; color:var(--blue); font:inherit; cursor:pointer; padding:0; }
+  .err { color:var(--red); font-size:13px; margin-top:8px; min-height:1em; }
+  /* panel */
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns:1fr; } }
+  .pill { font-size:12px; font-weight:600; padding:2px 9px; border-radius:99px; }
+  .pill.ai { background:var(--green-soft); color:var(--green); } .pill.human { background:var(--blue-soft); color:var(--blue); }
+  .pill.alert { background:var(--red-soft); color:var(--red); } .pill.lead { background:var(--amber-soft); color:var(--amber); }
+  .pill.booked { background:var(--green); color:#fff; }
+  .field { display:flex; justify-content:space-between; gap:12px; padding:4px 0; font-size:14px; }
+  .field .k { color:var(--muted); text-transform:capitalize; } .field .v { font-weight:600; text-align:right; }
+  .field .v.missing { color:#bbb; font-weight:400; }
+  .act { font-size:13.5px; padding:7px 0; border-bottom:1px dashed var(--line); display:flex; gap:8px; }
+  .act:last-child { border:0; }
+  .banner { padding:10px 12px; border-radius:10px; font-size:14px; margin-bottom:10px; }
+  .banner.alert { background:var(--red-soft); color:var(--red); } .banner.human { background:var(--blue-soft); color:var(--blue); }
+  .row { display:flex; gap:8px; }
+  .row input { flex:1; border:1px solid var(--line); border-radius:10px; padding:9px 12px; font:inherit; }
+  .btn { border:1px solid var(--line); background:#fff; border-radius:10px; padding:8px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  .btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; } .btn.green { background:var(--green); border-color:var(--green); color:#fff; }
+  .muted { color:var(--muted); font-size:13.5px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:10px 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">Live demo</span>
+  <h1 id="title">AI WhatsApp assistant</h1>
+  <p id="sub"></p>
+</header>
+<main>
+  <section>
+    <div class="phone"><div class="screen">
+      <div class="bar"><div class="avatar" id="av">·</div><div><div class="t" id="bizname">…</div><div class="s" id="online">online</div></div></div>
+      <div class="chat" id="chat"></div>
+      <div class="input"><input id="text" placeholder="Message" maxlength="500" autocomplete="off"><button id="send" title="Send">➤</button></div>
+    </div></div>
+    <div class="err" id="err"></div>
+    <div class="muted" style="margin-top:6px">Try asking:</div>
+    <div class="chips" id="chips"></div>
+    <div class="under"><span id="usage"></span><button class="link" id="reset">Start again</button></div>
+  </section>
+  <section class="panel">
+    <div class="card" style="background:#fffdf6;border-color:#f4e3bd">
+      <b>You are the customer.</b> Type on the phone as one of your customers would. Next to the phone you see what your team would see:
+      what the AI saved, what it booked, and every step it took. You can also take over the chat as staff.
+    </div>
+    <div class="grid">
+      <div>
+        <h2>Lead details the AI saved</h2>
+        <div class="card" id="lead"><span class="muted">Nothing yet. Send a message to start.</span></div>
+        <h2 id="bk-title">Bookings</h2>
+        <div class="card" id="bookings"><span class="muted">None yet</span></div>
+      </div>
+      <div>
+        <h2>What the AI did</h2>
+        <div class="card" id="activity"><span class="muted">Nothing yet</span></div>
+        <h2>Staff view</h2>
+        <div class="card" id="staff"><span class="muted">Appears once the chat starts.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Demo built by Anand, AI automation engineer · <a href="mailto:gachhadar.anand@gmail.com">gachhadar.anand@gmail.com</a></footer>
+<script>
+const $ = s => document.querySelector(s);
+const slug = location.pathname.split("/").filter(Boolean).pop();
+const API = `/api/try/${slug}`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = s => esc(s).replace(/\*([^*\n]+)\*/g, "<b>$1</b>");
+const tm = iso => iso ? new Date(iso).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) : "";
+let info = null, busy = false, pending = null, lastSig = "";
+
+async function call(path, body) {
+  const r = await fetch(API + path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.detail || "Something went wrong");
+  return d;
+}
+
+function describe(e) {
+  const a = (e.detail || {}).args || {}, r = (e.detail || {}).result || {};
+  switch (e.kind) {
+    case "tool:search_services": return ["🔎", `Looked up ${a.query ? "“" + a.query + "”" : "the menu"}: ${r.count ?? 0} found`];
+    case "tool:search_listings": return ["🏠", `Searched listings: ${r.count ?? 0} found`];
+    case "tool:search_faq": return ["📖", `Checked FAQ: “${a.question}”`];
+    case "tool:save_lead": return ["📝", `Saved: ${Object.keys(a).join(", ")}`];
+    case "tool:check_availability": return ["📅", `Checked free times${a.date ? " for " + a.date : ""}`];
+    case "tool:book_appointment": case "tool:book_viewing":
+      return r.booked ? ["✅", `Booked: ${r.what || r.listing} – ${r.when}`] : ["⛔", `Booking refused: ${r.error}`];
+    case "tool:flag_for_team": return ["❓", `Asked the team: ${a.question}`];
+    case "tool:handoff_to_human": return ["🙋", `Handed to staff: ${a.reason}`];
+    case "takeover": return ["👤", "Staff took over"];
+    case "release": return ["🤖", "Handed back to the AI"];
+    case "agent_error": return ["⚠️", "The AI had a problem and handed over to staff"];
+    default: return null;
+  }
+}
+
+function render(d) {
+  const msgs = d.messages || [];
+  const chat = $("#chat");
+  let html = msgs.map(m => {
+    const cls = m.direction === "in" ? "me" : (m.author === "staff" ? "staff" : "them");
+    return `<div class="m ${cls}">${m.author === "staff" ? '<div class="who">Staff</div>' : ""}<div class="tx">${wa(m.text)}</div><div class="tm">${tm(m.created_at)}</div></div>`;
+  }).join("");
+  if (pending) html += `<div class="m me"><div class="tx">${wa(pending)}</div><div class="tm">✓</div></div><div class="typing">typing…</div>`;
+  if (!msgs.length && !pending) html = `<div class="hello">This is a demo chat with the AI assistant for <b>${esc(info?.name || "")}</b>.<br>Say hello, or tap one of the suggestions below.</div>`;
+  chat.innerHTML = html;
+  chat.scrollTop = chat.scrollHeight;
+  $("#usage").textContent = `${d.used || 0} of ${d.limit} messages used`;
+
+  const c = d.contact;
+  if (!c) return;
+  const lead = c.lead || {};
+  const fields = info.lead_fields;
+  const st = c.needs_attention && c.mode !== "human" ? `<span class="pill alert">Question for the team</span>`
+    : c.needs_attention ? `<span class="pill alert">Needs a person</span>`
+    : c.mode === "human" ? `<span class="pill human">Staff</span>` : `<span class="pill ai">AI handling</span>`;
+  const ls = c.lead_status === "booked" ? `<span class="pill booked">Booked</span>`
+    : c.lead_status === "qualified" ? `<span class="pill lead">Qualified</span>`
+    : c.lead_status === "qualifying" ? `<span class="pill lead">Qualifying</span>` : "";
+  const extra = Object.keys(lead).filter(k => !fields.some(f => f.name === k));
+  $("#lead").innerHTML = `<div style="display:flex;gap:6px;margin-bottom:8px">${st}${ls}</div>` +
+    fields.concat(extra.map(k => ({name:k}))).map(f => `<div class="field"><span class="k">${esc(f.name.replace(/_/g," "))}${f.required ? " *" : ""}</span><span class="v ${lead[f.name] ? "" : "missing"}">${lead[f.name] ? esc(lead[f.name]) : "—"}</span></div>`).join("") +
+    `<div class="muted" style="margin-top:6px">* needed before it counts as a qualified lead</div>`;
+  $("#bookings").innerHTML = d.bookings.length ? d.bookings.map(b => `<div><b>${esc(b.label)}</b><br><span class="muted">${esc(b.listing_title)}</span></div>`).join("<hr style='border:0;border-top:1px solid #eee'>") : `<span class="muted">None yet</span>`;
+  const acts = d.activity.map(e => [e, describe(e)]).filter(x => x[1]);
+  $("#activity").innerHTML = acts.length ? acts.map(([e, [ic, t]]) => `<div class="act"><span>${ic}</span><span>${esc(t)}</span></div>`).join("") : `<span class="muted">Nothing yet</span>`;
+
+  const human = c.mode === "human";
+  const typed = $("#staffText") ? $("#staffText").value : "";
+  $("#staff").innerHTML =
+    (c.needs_attention ? `<div class="banner alert"><b>${human ? "Handed to staff" : "Question for the team"}:</b> ${esc(c.handoff_reason || "")}</div>` : "") +
+    (human ? `<div class="banner human">Staff are handling this chat; the AI is quiet.</div>` : `<div class="muted" style="margin-bottom:10px">The AI is handling this chat. Staff can step in at any time.</div>`) +
+    `<div class="row"><input id="staffText" placeholder="Reply as staff…" maxlength="500"><button class="btn primary" id="staffSend">Send</button></div>
+     <div style="margin-top:10px">${human ? `<button class="btn green" id="release">Hand back to AI</button>` : `<button class="btn" id="takeover">Take over chat</button>`}</div>`;
+  $("#staffText").value = typed;
+  $("#staffSend").onclick = staffSend;
+  $("#staffText").onkeydown = e => { if (e.key === "Enter") staffSend(); };
+  if ($("#takeover")) $("#takeover").onclick = async () => render(await call("/takeover", {}));
+  if ($("#release")) $("#release").onclick = async () => render(await call("/release", {}));
+}
+
+async function send(text) {
+  text = (text ?? $("#text").value).trim();
+  if (!text || busy) return;
+  $("#text").value = ""; $("#err").textContent = "";
+  busy = true; pending = text; $("#send").disabled = true;
+  render(await call("/state").catch(() => ({messages:[], limit:info.limit})));
+  try { const d = await call("/send", {text}); pending = null; render(d); }
+  catch (e) { pending = null; $("#err").textContent = e.message; render(await call("/state")); }
+  busy = false; $("#send").disabled = false; $("#text").focus();
+}
+
+async function staffSend() {
+  const t = $("#staffText").value.trim();
+  if (!t) return;
+  try { render(await call("/staff", {text:t})); $("#staffText").value = ""; } catch (e) { $("#err").textContent = e.message; }
+}
+
+async function poll() {
+  if (busy) return;
+  try { const d = await call("/state"); const sig = JSON.stringify([d.messages.length, d.contact?.mode, d.contact?.needs_attention]); if (sig !== lastSig) { lastSig = sig; render(d); } } catch {}
+}
+
+(async () => {
+  info = await call("/info");
+  document.title = `Try the AI assistant · ${info.name}`;
+  $("#title").textContent = `AI WhatsApp assistant for ${info.name}`;
+  $("#sub").innerHTML = `${esc(info.demo_note)}${info.website ? ` Source: <a href="${esc(info.website)}" target="_blank" rel="noopener">${esc(info.website.replace(/^https?:\/\/(www\.)?/, ""))}</a>.` : ""} Conversations here are private to you.`;
+  $("#bizname").textContent = info.name; $("#av").textContent = info.name[0];
+  $("#bk-title").textContent = info.booking_noun[0].toUpperCase() + info.booking_noun.slice(1) + "s booked";
+  $("#chips").innerHTML = info.examples.map(x => `<button class="chip">${esc(x)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => send(b.textContent));
+  $("#send").onclick = () => send();
+  $("#text").onkeydown = e => { if (e.key === "Enter") send(); };
+  $("#reset").onclick = async () => { await call("/reset", {}); location.reload(); };
+  render(await call("/state"));
+  setInterval(poll, 2500);
+})();
+</script>
+</body>
+</html>

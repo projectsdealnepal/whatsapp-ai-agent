@@ -1,0 +1,154 @@
+{
+ "name": "Spazio Interior Design",
+ "kind": "services",
+ "description": "A Dubai interior design, fit-out and furniture manufacturing company (since 2008) for villas, apartments, offices, retail, hotels and restaurants, with 500+ projects delivered.",
+ "timezone": "Asia/Dubai",
+ "currency": "AED ",
+ "locations": [
+  "Dubai office (API Trio Office Tower, Al Barsha 1, Office 2703)"
+ ],
+ "booking": {
+  "noun": "design consultation",
+  "item_noun": "service",
+  "customer_noun": "clients"
+ },
+ "booking_hours": {
+  "days": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat"
+  ],
+  "start": "09:00",
+  "end": "18:00",
+  "slot_minutes": 30,
+  "booking_window_days": 14
+ },
+ "office_hours_text": "the team usually replies within an hour",
+ "lead_fields": [
+  {
+   "name": "interest",
+   "description": "Design, fit-out, turnkey or furniture",
+   "required": true
+  },
+  {
+   "name": "property_type",
+   "description": "Villa, apartment, office, retail, restaurant or hotel",
+   "required": true
+  },
+  {
+   "name": "size",
+   "description": "Size in sq ft"
+  },
+  {
+   "name": "budget",
+   "description": "Budget in AED"
+  },
+  {
+   "name": "timeline",
+   "description": "When they want it finished"
+  },
+  {
+   "name": "area",
+   "description": "Where the property is"
+  }
+ ],
+ "handoff_topics": [
+  "existing project issues or complaints",
+  "contract or payment questions",
+  "anyone who asks for a person"
+ ],
+ "assistant_rules": [
+  "The website shows no prices. Never give a price or estimate. Spazio gives a fixed-price quote after a consultation; offer to book one.",
+  "Ask about the property type and size so the right designer joins the consultation.",
+  "Toll-free 800 SPAZIO (772946) is answered 7 days a week."
+ ],
+ "faq": [
+  {
+   "q": "Where are you?",
+   "a": "API Trio Office Tower, Al Barsha 1, Office 2703, Dubai. Phone +971 4 399 00 11, toll-free 800 SPAZIO (772946)."
+  },
+  {
+   "q": "How much does it cost?",
+   "a": "Every project gets a fixed-price quote after an initial consultation."
+  },
+  {
+   "q": "Do you make furniture?",
+   "a": "Yes, custom furniture and joinery are made in our own factory."
+  },
+  {
+   "q": "Are you certified?",
+   "a": "ISO 9001, 14001 and 45001 certified."
+  }
+ ],
+ "services": [
+  {
+   "id": "design",
+   "name": "Interior design",
+   "category": "Design",
+   "price": "fixed quote after consultation",
+   "price_from": null,
+   "aliases": [
+    "interior design",
+    "design"
+   ]
+  },
+  {
+   "id": "architecture",
+   "name": "Architecture",
+   "category": "Design",
+   "price": "fixed quote after consultation",
+   "price_from": null
+  },
+  {
+   "id": "fitout",
+   "name": "Fit-out",
+   "category": "Fit-out",
+   "price": "fixed quote after consultation",
+   "price_from": null,
+   "aliases": [
+    "fit out",
+    "renovation"
+   ]
+  },
+  {
+   "id": "turnkey",
+   "name": "Turnkey design and build",
+   "category": "Fit-out",
+   "price": "fixed quote after consultation",
+   "price_from": null,
+   "aliases": [
+    "turnkey"
+   ]
+  },
+  {
+   "id": "joinery",
+   "name": "Custom furniture and joinery (own factory)",
+   "category": "Manufacturing",
+   "price": "fixed quote after consultation",
+   "price_from": null,
+   "aliases": [
+    "furniture",
+    "joinery",
+    "wardrobes",
+    "kitchen"
+   ]
+  }
+ ],
+ "examples": [
+  "How much to design a 3-bed villa?",
+  "Do you do office fit-outs?",
+  "I need custom wardrobes",
+  "Book a consultation for my restaurant on Tuesday"
+ ],
+ "source": {
+  "website": "https://www.spazio.ae",
+  "pages": [
+   "https://www.spazio.ae/"
+  ],
+  "retrieved": "2026-12-06"
+ },
+ "demo_note": "Services and office details are copied from your public website on 6 December 2026. The consultation calendar is a sample, not your real diary."
+}

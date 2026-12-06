@@ -1,0 +1,343 @@
+{
+ "name": "Skinoza Clinic",
+ "kind": "services",
+ "description": "A non-surgical aesthetics clinic led by doctors and aesthetic practitioners, with clinics in Walthamstow (Blackhorse), Greenwich and Orpington.",
+ "timezone": "Europe/London",
+ "currency": "£",
+ "locations": [
+  "Blackhorse Road (6 Frank Searle Passage, E17 6ET)",
+  "Greenwich (61 Banning Street, SE10 0YH)",
+  "Orpington (1 Chislehurst Road, BR6 0DF)"
+ ],
+ "booking": {
+  "noun": "free consultation",
+  "item_noun": "treatment",
+  "customer_noun": "clients"
+ },
+ "booking_hours": {
+  "days": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat"
+  ],
+  "start": "10:00",
+  "end": "19:00",
+  "slot_minutes": 30,
+  "booking_window_days": 14
+ },
+ "office_hours_text": "the clinic team replies during opening hours",
+ "lead_fields": [
+  {
+   "name": "interest",
+   "description": "Treatment or concern",
+   "required": true
+  },
+  {
+   "name": "location",
+   "description": "Blackhorse, Greenwich or Orpington",
+   "required": true
+  },
+  {
+   "name": "timescale",
+   "description": "When they'd like treatment"
+  }
+ ],
+ "handoff_topics": [
+  "complications or concerns after a treatment",
+  "complaints",
+  "medical history, pregnancy or medication questions",
+  "anyone who asks for a person"
+ ],
+ "assistant_rules": [
+  "Never give medical advice, diagnose, or say whether a treatment is suitable or safe for someone. Suitability is decided by the practitioner at a consultation.",
+  "If someone describes severe pain, swelling, bleeding, an allergic reaction, or trouble breathing or swallowing, use handoff_to_human straight away and tell them to call the clinic now, or 999 / NHS 111 if it is urgent.",
+  "The website shows prices for only a few treatments. For anything marked 'price confirmed at your free consultation', never guess a number: offer the free consultation, and use flag_for_team if they want a price before booking.",
+  "Consultations are free.",
+  "Beauty Wallets are valid for 12 months at all three clinics, for one person only, cannot be combined with other offers, and exclude retail products and treatments under £100.",
+  "The website links a cancellation policy without giving the terms; if asked, use flag_for_team."
+ ],
+ "faq": [
+  {
+   "q": "Where are your clinics?",
+   "a": "Blackhorse Road: 6 Frank Searle Passage, E17 6ET. Greenwich: 61 Banning Street, SE10 0YH. Orpington: 1 Chislehurst Road, BR6 0DF. Phone 020 3026 6094 for all three."
+  },
+  {
+   "q": "Is the consultation free?",
+   "a": "Yes, consultations are free."
+  },
+  {
+   "q": "How long does anti-wrinkle last?",
+   "a": "Results usually show in 3–5 days, with the full effect at 10–14 days, and last about 3–4 months."
+  },
+  {
+   "q": "Can I pay in instalments?",
+   "a": "Beauty Wallets can be paid in 3 with Klarna."
+  }
+ ],
+ "examples": [
+  "How much is Botox?",
+  "Do you do lip filler in Greenwich?",
+  "What's the Gold Beauty Wallet?",
+  "Book a free consultation in Orpington",
+  "How much is a HydraFacial?"
+ ],
+ "services": [
+  {
+   "id": "consult",
+   "name": "Consultation",
+   "category": "Consultations",
+   "price": "free",
+   "price_from": 0,
+   "aliases": [
+    "consultation"
+   ]
+  },
+  {
+   "id": "aw-3",
+   "name": "Anti-wrinkle injections, 3 areas",
+   "category": "Injections",
+   "price": "from £170",
+   "price_from": 170,
+   "aliases": [
+    "botox",
+    "wrinkles",
+    "forehead"
+   ]
+  },
+  {
+   "id": "harmonyca",
+   "name": "HArmonyCa facial filler",
+   "category": "Dermal fillers",
+   "price": "from £750",
+   "price_from": 750,
+   "aliases": [
+    "harmonyca"
+   ]
+  },
+  {
+   "id": "electrolysis",
+   "name": "Electrolysis hair removal",
+   "category": "Hair removal",
+   "price": "from £30",
+   "price_from": 30,
+   "aliases": [
+    "electrolysis"
+   ]
+  },
+  {
+   "id": "tattoo",
+   "name": "Laser tattoo removal",
+   "category": "Laser",
+   "price": "from £55",
+   "price_from": 55,
+   "aliases": [
+    "tattoo"
+   ]
+  },
+  {
+   "id": "wallet-silver",
+   "name": "Silver Beauty Wallet – pay £500, get £600 of treatment credit (12 months)",
+   "category": "Offers",
+   "price": "£500 (or pay in 3 with Klarna)",
+   "price_from": 500,
+   "aliases": [
+    "wallet",
+    "offer",
+    "gift"
+   ]
+  },
+  {
+   "id": "wallet-gold",
+   "name": "Gold Beauty Wallet – pay £1,000, get £1,250 of treatment credit (12 months)",
+   "category": "Offers",
+   "price": "£1,000 (or pay in 3 with Klarna)",
+   "price_from": 1000,
+   "aliases": [
+    "wallet",
+    "offer"
+   ]
+  },
+  {
+   "id": "masseter",
+   "name": "Masseter Botox",
+   "category": "Injections",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "jaw slimming",
+    "teeth grinding"
+   ]
+  },
+  {
+   "id": "lip-flip",
+   "name": "Lip flip",
+   "category": "Injections",
+   "price": "price confirmed at your free consultation",
+   "price_from": null
+  },
+  {
+   "id": "sweat",
+   "name": "Excessive sweating treatment",
+   "category": "Injections",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "sweating"
+   ]
+  },
+  {
+   "id": "lip-filler",
+   "name": "Lip filler",
+   "category": "Dermal fillers",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "lips"
+   ]
+  },
+  {
+   "id": "tear",
+   "name": "Tear trough filler",
+   "category": "Dermal fillers",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "under eye"
+   ]
+  },
+  {
+   "id": "jaw",
+   "name": "Jawline filler",
+   "category": "Dermal fillers",
+   "price": "price confirmed at your free consultation",
+   "price_from": null
+  },
+  {
+   "id": "nose",
+   "name": "Nose filler",
+   "category": "Dermal fillers",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "non-surgical rhinoplasty"
+   ]
+  },
+  {
+   "id": "profhilo",
+   "name": "Profhilo (face or neck)",
+   "category": "Skin boosters",
+   "price": "price confirmed at your free consultation",
+   "price_from": null
+  },
+  {
+   "id": "pn",
+   "name": "Polynucleotides",
+   "category": "Skin boosters",
+   "price": "price confirmed at your free consultation",
+   "price_from": null
+  },
+  {
+   "id": "sculptra",
+   "name": "Sculptra",
+   "category": "Dermal fillers",
+   "price": "price confirmed at your free consultation",
+   "price_from": null
+  },
+  {
+   "id": "threads",
+   "name": "PDO threads (fox eye, neck, jaw or face lift)",
+   "category": "Threads",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "threads"
+   ]
+  },
+  {
+   "id": "lhr",
+   "name": "Laser hair removal",
+   "category": "Hair removal",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "laser"
+   ]
+  },
+  {
+   "id": "hydrafacial",
+   "name": "HydraFacial",
+   "category": "Facials",
+   "price": "price confirmed at your free consultation",
+   "price_from": null
+  },
+  {
+   "id": "dermapen",
+   "name": "DermaPen microneedling",
+   "category": "Facials",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "microneedling"
+   ]
+  },
+  {
+   "id": "fat-freeze",
+   "name": "Fat freezing",
+   "category": "Body",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "coolsculpting"
+   ]
+  },
+  {
+   "id": "onda",
+   "name": "Onda laser fat removal / cellulite",
+   "category": "Body",
+   "price": "price confirmed at your free consultation",
+   "price_from": null
+  },
+  {
+   "id": "lemon-bottle",
+   "name": "Lemon Bottle fat dissolving",
+   "category": "Body",
+   "price": "price confirmed at your free consultation",
+   "price_from": null
+  },
+  {
+   "id": "mole",
+   "name": "Mole, skin tag or wart removal",
+   "category": "Medical",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "skin tag",
+    "wart"
+   ]
+  },
+  {
+   "id": "iv",
+   "name": "IV vitamin treatment",
+   "category": "Medical",
+   "price": "price confirmed at your free consultation",
+   "price_from": null,
+   "aliases": [
+    "drip",
+    "b12"
+   ]
+  }
+ ],
+ "source": {
+  "website": "https://skinozaclinic.co.uk",
+  "pages": [
+   "https://skinozaclinic.co.uk/",
+   "https://skinozaclinic.co.uk/treatments/",
+   "https://skinozaclinic.co.uk/offers/"
+  ],
+  "retrieved": "2026-12-06"
+ },
+ "demo_note": "Treatments and the few prices your website shows are copied from it on 6 December 2026. The appointment calendar is a sample, not your real diary."
+}
