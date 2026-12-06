@@ -28,7 +28,8 @@ class Service:
                  business: Business | None = None, db_path: str | None = None):
         self.settings = settings
         self.business = business or Business.load(settings.business_file)
-        self.store = Store(db_path or settings.db_path, clock=settings.now)
+        self.store = Store(db_path or settings.db_path, clock=settings.now, database_url=settings.database_url,
+                           schema=self.business.slug if business is not None else "main")
         self.scheduler = Scheduler(self.business.hours, self.store.booked_starts, settings.now)
         self.crm = crm or make_crm(settings.hubspot_token)
         self.tools = ToolBox(self.business, self.store, self.scheduler, self.crm)

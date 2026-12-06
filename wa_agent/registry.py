@@ -32,6 +32,10 @@ class Registry:
         self._services: dict[str, Service] = {}
         self._lock = threading.Lock()
         self.routes_file = self.data_dir / "routes.json"
+        self.kv = None
+        if settings.database_url:  # serverless: routes must outlive the instance
+            from .pg import PgKV
+            self.kv = PgKV(settings.database_url)
 
     # businesses -----------------------------------------------------------
 
@@ -63,6 +67,8 @@ class Registry:
     # Option B: which business a WhatsApp number talks to ----------------------
 
     def routes(self) -> dict[str, str]:
+        if self.kv:
+            return json.loads(self.kv.get("routes") or "{}")
         if self.routes_file.exists():
             return json.loads(self.routes_file.read_text())
         return {}
@@ -76,7 +82,10 @@ class Registry:
             routes[phone] = slug
         else:
             routes.pop(phone, None)
-        self.routes_file.write_text(json.dumps(routes, indent=2))
+        if self.kv:
+            self.kv.set("routes", json.dumps(routes))
+        else:
+            self.routes_file.write_text(json.dumps(routes, indent=2))
         return routes
 
     def for_sender(self, wa_id: str) -> Service:

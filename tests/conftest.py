@@ -1,4 +1,5 @@
 import json
+import os
 from datetime import datetime, timedelta
 
 
@@ -48,9 +49,29 @@ def clock():
     return Clock()
 
 
+PG_URL = os.environ.get("TEST_DATABASE_URL", "")
+
+
+def _reset_pg():
+    """Run the suite on Postgres too: TEST_DATABASE_URL=postgresql://... pytest"""
+    import psycopg
+    with psycopg.connect(PG_URL, autocommit=True) as c:
+        for (name,) in c.execute("SELECT nspname FROM pg_namespace WHERE nspname NOT LIKE 'pg_%' "
+                                 "AND nspname NOT IN ('information_schema', 'public')").fetchall():
+            c.execute(f'DROP SCHEMA "{name}" CASCADE')
+        c.execute("DROP TABLE IF EXISTS wa_kv")
+
+
 @pytest.fixture
 def make_env(tmp_path, clock):
+    if PG_URL:
+        _reset_pg()
+        overrides_pg = {"database_url": PG_URL}
+    else:
+        overrides_pg = {}
+
     def make(script=None, **overrides):
+        overrides = {**overrides_pg, **overrides}
         settings = Settings(
             db_path=str(tmp_path / "t.db"),
             business_file=str(ROOT / "data" / "business.json"),

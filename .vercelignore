@@ -1,0 +1,8 @@
+tests/
+docs/*.mp4
+docs/*.png
+runs/
+build/
+*.egg-info/
+data/*.db
+.env

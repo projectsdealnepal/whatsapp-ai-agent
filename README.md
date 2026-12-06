@@ -90,7 +90,7 @@ sees, next to it, what the AI saved, what it booked and every step it took. They
 - Each visitor has a private chat; message limits per chat, per connection and per day cap the API cost.
 - Staff pages are locked on a public demo until `DASHBOARD_PASSWORD` is set. Switch businesses in the dashboard
   or open `/?b=<name>`.
-- Hosting on Hugging Face Spaces or Render: [docs/HOSTING.md](docs/HOSTING.md).
+- Hosting on Vercel (with Postgres), Hugging Face Spaces or Render: [docs/HOSTING.md](docs/HOSTING.md).
 - Real WhatsApp testing on Meta's test number, with each tester's phone routed to their own business:
   [docs/WHATSAPP_TEST_SETUP.md](docs/WHATSAPP_TEST_SETUP.md).
 
@@ -110,6 +110,9 @@ docker build -t wa-agent . && docker run -p 8000:8000 --env-file .env -v wa_data
 **WhatsApp's 24-hour rule:** businesses may send free-form messages only within 24 hours of the customer's last message. The dashboard refuses a staff reply after that and says why. (Sending an approved template is the next step; it isn't built yet.)
 
 ## Tests
+
+The suite also runs on Postgres: `TEST_DATABASE_URL=postgresql://... pytest`.
+
 
 ```bash
 pytest -q     # 24 tests

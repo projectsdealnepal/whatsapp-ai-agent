@@ -56,6 +56,7 @@ class Settings:
     # Other businesses (one JSON file each) for /try pages and number routing
     businesses_dir: str = str(ROOT / "businesses")
     # Public try-it pages: on/off and limits that protect the API key
+    database_url: str = ""
     enable_try: bool = False
     try_msgs_per_visitor: int = 25
     try_msgs_per_ip_day: int = 80
@@ -118,11 +119,12 @@ def load_settings(env_file: Path | None = None) -> Settings:
         graph_api_version=e("GRAPH_API_VERSION", "v21.0"),
         hubspot_token=e("HUBSPOT_TOKEN", ""),
         dashboard_password=e("DASHBOARD_PASSWORD", ""),
-        db_path=e("DB_PATH", str(ROOT / "data" / "agent.db")),
+        db_path=e("DB_PATH", "/tmp/wa-agent/agent.db" if e("VERCEL") else str(ROOT / "data" / "agent.db")),
         business_file=e("BUSINESS_FILE", str(ROOT / "data" / "business.json")),
         fixed_now=e("FIXED_NOW", ""),
         enable_simulator=e("ENABLE_SIMULATOR", "").lower() in ("1", "true", "yes"),
         businesses_dir=e("BUSINESSES_DIR", str(ROOT / "businesses")),
+        database_url=e("DATABASE_URL") or e("POSTGRES_URL") or "",
         enable_try=e("ENABLE_TRY", "").lower() in ("1", "true", "yes"),
         try_msgs_per_visitor=int(e("TRY_MSGS_PER_VISITOR", "25")),
         try_msgs_per_ip_day=int(e("TRY_MSGS_PER_IP_DAY", "80")),

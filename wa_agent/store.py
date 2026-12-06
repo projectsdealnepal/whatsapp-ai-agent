@@ -1,4 +1,4 @@
-"""SQLite storage for contacts, messages, leads, bookings and an audit log."""
+"""SQLite (or Postgres, see pg.py) storage for contacts, messages, leads, bookings and an audit log."""
 
 from __future__ import annotations
 
@@ -51,12 +51,21 @@ CREATE TABLE IF NOT EXISTS events (
 """
 
 
+_INTEGRITY: tuple = (sqlite3.IntegrityError,)
+
+
 class Store:
-    def __init__(self, path: str | Path, clock=datetime.now):
-        if str(path) != ":memory:":
-            Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(path), check_same_thread=False)
-        self.conn.row_factory = sqlite3.Row
+    def __init__(self, path: str | Path, clock=datetime.now, database_url: str = "", schema: str = "main"):
+        global _INTEGRITY
+        if database_url:
+            from . import pg
+            _INTEGRITY = (sqlite3.IntegrityError, pg.IntegrityError)
+            self.conn = pg.PgConnection(database_url, schema)
+        else:
+            if str(path) != ":memory:":
+                Path(path).parent.mkdir(parents=True, exist_ok=True)
+            self.conn = sqlite3.connect(str(path), check_same_thread=False)
+            self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
         self.lock = threading.RLock()
         self.clock = clock
@@ -159,12 +168,12 @@ class Store:
                 )
                 self.conn.execute("UPDATE contacts SET updated_at = ? WHERE wa_id = ?", (self._now(), wa_id))
             return True
-        except sqlite3.IntegrityError:
+        except _INTEGRITY:
             return False
 
     def messages(self, wa_id: str, limit: int = 200) -> list[dict]:
         rows = self.conn.execute(
-            "SELECT * FROM (SELECT * FROM messages WHERE wa_id = ? ORDER BY id DESC LIMIT ?) ORDER BY id",
+            "SELECT * FROM (SELECT * FROM messages WHERE wa_id = ? ORDER BY id DESC LIMIT ?) AS recent ORDER BY id",
             (wa_id, limit),
         ).fetchall()
         return [dict(r) for r in rows]
@@ -183,7 +192,7 @@ class Store:
                     (wa_id, listing_id, start.isoformat(timespec="minutes"), end.isoformat(timespec="minutes"), self._now()),
                 )
             return cur.lastrowid
-        except sqlite3.IntegrityError:
+        except _INTEGRITY:
             return None
 
     def bookings(self, wa_id: str | None = None) -> list[dict]:

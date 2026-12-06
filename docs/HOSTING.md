@@ -1,5 +1,7 @@
 # Hosting the public demo
 
+Three tested options: **Vercel** (with a free Neon Postgres), **Hugging Face Spaces** or **Render** (Docker).
+
 The server is one Docker container. With `ENABLE_TRY=1` (the default in the Dockerfile) every profile in
 `businesses/` gets a public page:
 
@@ -28,6 +30,23 @@ The staff dashboard at `/` shows every chat; protect it with `DASHBOARD_PASSWORD
 
 Rough cost: one customer message is 1–4 model calls. On a "flash-lite" model 800 messages a day is well under
 a dollar; on Claude Sonnet budget a few dollars. Set a monthly spend limit in the provider's console as well.
+
+## Vercel (free Hobby plan)
+
+Vercel runs the app as serverless functions with no lasting disk, so chats are kept in a free Postgres
+database instead (set `DATABASE_URL`; each business gets its own schema).
+
+1. Push this repository to GitHub.
+2. <https://vercel.com/new> → **Import** the repository. Framework preset: **Other**. Leave build settings empty
+   (`vercel.json` and `requirements.txt` already describe the app). Don't deploy yet if it offers.
+3. Project → **Storage** → **Create Database** → **Neon** (Postgres, free) → connect it to the project.
+   This adds `DATABASE_URL` to the project's environment by itself.
+4. Project → **Settings → Environment Variables**: add `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_THINKING`,
+   `DASHBOARD_PASSWORD` and `ENABLE_TRY=1`.
+5. **Deployments → Redeploy**. The address is `https://<project>.vercel.app/try/<slug>`.
+
+Each AI reply can take 5–30 seconds; `vercel.json` allows up to 60. The Meta webhook URL is
+`https://<project>.vercel.app/webhook`.
 
 ## Hugging Face Spaces (free)
 

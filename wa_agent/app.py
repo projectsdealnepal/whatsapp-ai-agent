@@ -192,7 +192,7 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
     # Option A: public try-it pages (off unless ENABLE_TRY=1) ----------------
 
     if settings.enable_try:
-        limits = TryLimits(settings)
+        limits = TryLimits(settings, registry.kv)
 
         def visitor(slug: str, request: Request, response: Response) -> tuple[Service, str]:
             s = registry.get(slug)
@@ -270,8 +270,9 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
 class TryLimits:
     """Caps that keep a public demo from running up the API bill."""
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, kv=None):
         self.s = settings
+        self.kv = kv  # shared counters on serverless hosts, where memory isn't shared
         self.lock = threading.Lock()
         self.by_ip: dict[tuple[str, date], int] = defaultdict(int)
         self.total: dict[date, int] = defaultdict(int)
@@ -281,6 +282,14 @@ class TryLimits:
         if _used(svc, wa_id) >= self.s.try_msgs_per_visitor:
             raise HTTPException(429, f"This demo allows {self.s.try_msgs_per_visitor} messages per chat. "
                                      "Press 'Start again' for a fresh chat.")
+        if self.kv:
+            if int(self.kv.get(f"ip:{today}:{ip}") or 0) >= self.s.try_msgs_per_ip_day:
+                raise HTTPException(429, "Daily demo limit reached for your connection. Please try again tomorrow.")
+            if int(self.kv.get(f"day:{today}") or 0) >= self.s.try_msgs_per_day:
+                raise HTTPException(429, "The demo is very busy today. Please try again tomorrow.")
+            self.kv.incr(f"ip:{today}:{ip}")
+            self.kv.incr(f"day:{today}")
+            return
         with self.lock:
             if self.by_ip[(ip, today)] >= self.s.try_msgs_per_ip_day:
                 raise HTTPException(429, "Daily demo limit reached for your connection. Please try again tomorrow.")
